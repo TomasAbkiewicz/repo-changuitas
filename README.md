@@ -6,7 +6,76 @@ Web donde los vecinos de un barrio de CABA publican tareas chicas de la casa (ch
 - **Backend:** Node.js + Express (`/server`)
 - **Base de datos:** PostgreSQL en Neon
 
-> Cómo instalar y levantar el proyecto: se completa en el Sprint 7.
+---
+
+## Cómo instalarlo y levantarlo
+
+### Qué hace falta
+- **Node.js 22 o más nuevo** (trae `npm`). Para ver la versión: `node --version`.
+- **Git**, para clonar el repositorio.
+- Una base **PostgreSQL**. Usamos [Neon](https://neon.tech) (gratis, en la nube), así no hay que instalar Postgres en la compu.
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/TomasAbkiewicz/repo-changuitas.git
+cd repo-changuitas
+```
+
+### 2. Crear la base en Neon
+1. Entrá a [neon.tech](https://neon.tech), creá una cuenta y un proyecto nuevo.
+2. En **Connect**, copiá la *connection string*. Tiene esta forma:
+   `postgresql://usuario:contraseña@ep-xxxx.aws.neon.tech/neondb?sslmode=require`
+
+### 3. Configurar y levantar el servidor (API)
+```bash
+cd server
+npm install
+```
+Copiá `server/.env.example` como `server/.env` y completalo:
+```
+DATABASE_URL=la connection string de Neon (paso 2)
+JWT_SECRET=una frase larga y secreta inventada por vos
+PORT=3001
+```
+Creá las tablas y cargá los datos de ejemplo (barrios, categorías, 4 usuarios y 5 changas):
+```bash
+npm run db:crear
+```
+> ⚠️ `db:crear` **borra todas las tablas y las vuelve a crear**. Usalo solo la primera vez, o cuando quieras dejar la base como recién instalada. Se pierde todo lo que se haya cargado desde la app.
+
+Levantá el servidor:
+```bash
+npm run dev
+```
+Tiene que decir `Servidor escuchando en http://localhost:3001`. Para probarlo, abrí http://localhost:3001/barrios en el navegador: tienen que aparecer los 48 barrios.
+
+### 4. Configurar y levantar la web (en otra terminal)
+```bash
+cd client
+npm install
+```
+Copiá `client/.env.example` como `client/.env` (ya trae `VITE_API_URL=http://localhost:3001`). Después:
+```bash
+npm run dev
+```
+Abrí http://localhost:5173 y entrá con un usuario de prueba (ver más abajo), o creá una cuenta.
+
+### Comandos útiles
+
+| Dónde | Comando | Qué hace |
+|---|---|---|
+| `server` | `npm run dev` | Levanta la API y la reinicia sola cuando cambiás un archivo (nodemon) |
+| `server` | `npm start` | Levanta la API sin reinicio automático |
+| `server` | `npm run db:crear` | ⚠️ Borra y vuelve a crear las tablas con los datos de ejemplo |
+| `client` | `npm run dev` | Levanta la web con recarga automática |
+| `client` | `npm run build` | Arma la versión final de la web en `client/dist` |
+| `client` | `npm run lint` | Revisa el código del front buscando errores |
+
+### Si algo no anda
+- **"No se pudo conectar con el servidor"** en la web: el servidor no está levantado, o `VITE_API_URL` no apunta al puerto correcto. Si cambiás `client/.env`, reiniciá `npm run dev` del client.
+- **El servidor dice "Error al ejecutar el SQL"** o no conecta: revisá que `DATABASE_URL` esté bien copiada, entera y sin espacios.
+- **La primera carga tarda unos segundos:** Neon "duerme" la base cuando no se usa y tarda un poco en despertarla. Es normal.
+- **Puerto ocupado (`EADDRINUSE`):** ya hay otro servidor en ese puerto. Cerralo o cambiá `PORT` en `server/.env` (y `VITE_API_URL` en `client/.env`).
 
 ---
 
