@@ -62,3 +62,22 @@ export function ingresar(email, password) {
 export function obtenerMisDatos() {
   return pedir('/me');
 }
+
+// ---------- Changas ----------
+// Changas abiertas de mi barrio y limítrofes. Si se pasa categoriaId, filtra por esa categoría.
+export function obtenerChanguitas(categoriaId) {
+  if (categoriaId) {
+    return pedir(`/changuitas?categoria=${categoriaId}`);
+  }
+  return pedir('/changuitas');
+}
+
+export function obtenerChanguita(id) {
+  return pedir(`/changuitas/${id}`);
+}
+
+// datos = { titulo, descripcion, categoriaId, fecha, precio }
+// Devuelve { id } de la changa nueva
+export function publicarChanguita(datos) {
+  return pedir('/changuitas', { method: 'POST', body: JSON.stringify(datos) });
+}

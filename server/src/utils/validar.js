@@ -48,4 +48,48 @@ function validarId(valor, nombreCampo) {
   return numero;
 }
 
-module.exports = { limpiarTexto, validarTexto, validarEmail, validarPassword, validarId };
+// Precio: número entero mayor a 0 (regla 13).
+// Le ponemos un tope para que no se pase del máximo que entra en un INT de Postgres.
+function validarPrecio(valor) {
+  const precio = Number(valor);
+  if (!Number.isInteger(precio) || precio <= 0) {
+    throw new ErrorHttp(400, 'El precio tiene que ser un número entero mayor a 0');
+  }
+  if (precio > 10000000) {
+    throw new ErrorHttp(400, 'El precio no puede superar los $10.000.000');
+  }
+  return precio;
+}
+
+// Devuelve la fecha de hoy como texto 'AAAA-MM-DD' (hora local).
+function hoyComoTexto() {
+  const hoy = new Date();
+  const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoy.getDate()).padStart(2, '0');
+  return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
+// Fecha con formato 'AAAA-MM-DD', que exista y que no sea anterior a hoy (regla 12).
+function validarFecha(valor) {
+  const texto = String(valor || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+    throw new ErrorHttp(400, 'La fecha tiene que tener el formato AAAA-MM-DD');
+  }
+
+  // Comprobamos que la fecha exista (por ejemplo, que no sea 31/02)
+  const [anio, mes, dia] = texto.split('-').map(Number);
+  const fecha = new Date(anio, mes - 1, dia);
+  if (fecha.getFullYear() !== anio || fecha.getMonth() !== mes - 1 || fecha.getDate() !== dia) {
+    throw new ErrorHttp(400, 'La fecha no es válida');
+  }
+
+  // Como las dos están en formato AAAA-MM-DD, se pueden comparar como texto
+  if (texto < hoyComoTexto()) {
+    throw new ErrorHttp(400, 'La fecha no puede ser anterior a hoy');
+  }
+  return texto;
+}
+
+module.exports = {
+  limpiarTexto, validarTexto, validarEmail, validarPassword, validarId, validarPrecio, validarFecha,
+};

@@ -39,6 +39,50 @@ p {
   color: var(--lima);
 }
 
+.ceja--bosque {
+  color: var(--bosque);
+}
+
+/* Etiqueta lima en mayúsculas (ej: la categoría de una changa) */
+.etiqueta-lima {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radio-pildora);
+  background: var(--lima);
+  color: var(--carbon);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Link "← Volver a ..." */
+.volver {
+  display: inline-block;
+  margin: 32px 0 24px;
+  color: var(--esmeralda);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Círculo con la inicial de una persona (componente Avatar) */
+.avatar-circulo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radio-pildora);
+  color: var(--carbon);
+  font-weight: 800;
+}
+
+.avatar-circulo--mediano { width: 44px; height: 44px; font-size: 16px; }
+.avatar-circulo--grande  { width: 56px; height: 56px; font-size: 20px; }
+.avatar-circulo--lima    { background: var(--lima); }
+.avatar-circulo--rosa    { background: var(--rosa); }
+.avatar-circulo--crema   { background: var(--crema); }
+
 /* Tarjeta: plana, con borde de 1px y sin sombra */
 .tarjeta {
   background: var(--blanco);
@@ -198,8 +242,47 @@ p {
   color: var(--carbon);
 }
 
-.campo input::placeholder {
+.campo input::placeholder,
+.campo textarea::placeholder {
   color: var(--pizarra);
+}
+
+.campo textarea {
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 15px;
+  color: var(--carbon);
+  resize: vertical;
+}
+
+/* Para cuando la etiqueta no es un <label> (ej: un grupo de botones) */
+.campo__etiqueta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--carbon);
+}
+
+/* Input con un símbolo adelante (ej: "$ 15000") */
+.campo__con-prefijo {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding-left: 16px;
+  background: var(--blanco);
+  font-size: 15px;
+}
+
+.campo .campo__con-prefijo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  padding-left: 6px;
 }
 
 /* Dos campos lado a lado (ej: Nombre y Apellido) */
@@ -353,8 +436,579 @@ p {
   text-align: center;
 }
 
+/* ---------- Pantalla 2: Home ---------- */
+.hero {
+  background: var(--lima);
+}
+
+.hero__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.hero__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 640px;
+}
+
+.hero__titulo {
+  margin: 0;
+  font-size: 64px;
+  line-height: 1.02;
+}
+
+.hero__bajada {
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* "Quiero ayudar / Necesito ayuda" */
+.selector-rol {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  padding: 5px;
+  border-radius: var(--radio-pildora);
+  background: var(--blanco);
+}
+
+.selector-rol__opcion {
+  flex: 1;
+  height: 48px;
+  border: none;
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--carbon);
+  cursor: pointer;
+}
+
+.selector-rol__opcion--activa {
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+/* Tarjetas con los datos del barrio */
+.hero__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.dato {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 22px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+
+.dato--ancho { flex-basis: 100%; }
+
+.dato__numero {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.dato--bosque { background: var(--bosque); color: var(--blanco); }
+.dato--bosque .dato__numero { color: var(--lima); }
+.dato--blanco { background: var(--blanco); color: var(--carbon); }
+.dato--blanco .dato__numero { color: var(--esmeralda); }
+.dato--rosa   { background: var(--rosa); color: var(--carbon); }
+
+.home__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+/* Botones de categoría */
+.categorias {
+  display: flex;
+  gap: 12px;
+}
+
+.categoria {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.categoria--bosque { background: var(--bosque); color: var(--blanco); }
+.categoria--rosa   { background: var(--rosa);   color: var(--carbon); }
+.categoria--crema  { background: var(--crema);  color: var(--carbon); }
+.categoria--borde  { background: var(--blanco); color: var(--bosque); border-color: var(--bosque); }
+
+/* Con un filtro puesto, las otras categorías se ven apagadas */
+.categorias--filtrando .categoria {
+  opacity: 0.4;
+}
+
+.categorias--filtrando .categoria--activa {
+  opacity: 1;
+  outline: 3px solid var(--carbon);
+  outline-offset: 2px;
+}
+
+.home__titulo-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home__titulo-lista h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+/* Selector "Más recientes" */
+.ordenar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ordenar select {
+  appearance: none;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pildora);
+  padding: 10px 40px 10px 16px;
+  background: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 14px;
+  color: var(--carbon);
+  cursor: pointer;
+}
+
+.ordenar img {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+}
+
+/* Tabla de changas (en pantallas chicas se desplaza de costado) */
+.tabla-changas {
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  overflow-x: auto;
+}
+
+.tabla-changas__contenido {
+  min-width: 1100px;
+}
+
+/* Las columnas tienen el mismo ancho en el encabezado y en cada fila */
+.tabla-changas__encabezado,
+.fila-changa {
+  display: grid;
+  grid-template-columns: 380px 120px 120px 150px 110px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 24px;
+}
+
+.tabla-changas__encabezado {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: var(--crema);
+  color: var(--bosque);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fila-changa {
+  border-top: 1px solid var(--borde);
+  font-size: 14px;
+}
+
+.fila-changa .boton {
+  justify-self: end;
+}
+
+.fila-changa__changa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fila-changa__titulo {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fila-changa__autor {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--pizarra);
+}
+
+.fila-changa__precio {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--esmeralda);
+}
+
+.tabla-changas__vacia {
+  padding: 32px 24px;
+  border-top: 1px solid var(--borde);
+  color: var(--pizarra);
+  text-align: center;
+}
+
+/* ---------- Pantallas 3 y 4: Detalle ---------- */
+.detalle {
+  padding-bottom: 80px;
+}
+
+.detalle__columnas {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.detalle__principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.detalle__etiquetas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detalle__publicada {
+  font-size: 14px;
+  color: var(--pizarra);
+}
+
+.detalle__titulo {
+  margin: 20px 0 16px;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.detalle__descripcion {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--pizarra);
+  white-space: pre-line; /* respeta los saltos de línea que escribió el usuario */
+}
+
+.detalle__datos {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Tarjetitas crema: Cuándo / Dónde / Categoría */
+.dato-crema {
+  flex: 1;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--crema);
+}
+
+.dato-crema__etiqueta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bosque);
+}
+
+.dato-crema__valor {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Tarjeta de quien publica (o resumen de postulantes, para el dueño) */
+.tarjeta-persona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+}
+
+.tarjeta-persona__quien {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tarjeta-persona__nombre {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tarjeta-persona__detalle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--pizarra);
+}
+
+/* Tarjeta de la derecha con el precio */
+.detalle__lateral {
+  width: 400px;
+  flex-shrink: 0;
+}
+
+.tarjeta-precio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 28px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+}
+
+.tarjeta-precio__etiqueta {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bosque);
+}
+
+.tarjeta-precio__monto {
+  margin-bottom: 16px;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--esmeralda);
+}
+
+.tarjeta-precio__nota {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pizarra);
+}
+
+.tarjeta-precio .campo {
+  margin-bottom: 12px;
+}
+
+/* Versión lima (vista postulante): el precio va en verde oscuro sobre lima */
+.tarjeta-precio--lima {
+  border-color: var(--lima);
+  background: var(--lima);
+}
+
+.tarjeta-precio--lima .tarjeta-precio__monto {
+  color: var(--bosque);
+}
+
+/* ---------- Pantalla 5: Publicar changa ---------- */
+.publicar {
+  min-height: calc(100vh - 72px);
+  padding: 40px 0 80px;
+  background: var(--crema);
+}
+
+.publicar__titulo {
+  margin: 6px 0 8px;
+  font-size: 52px;
+}
+
+.publicar__bajada {
+  font-size: 17px;
+  color: var(--pizarra);
+}
+
+.publicar__columnas {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.publicar__formulario {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--blanco);
+}
+
+.publicar__aviso {
+  font-size: 13px;
+  color: var(--pizarra);
+}
+
+.publicar__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Píldoras para elegir categoría */
+.pildoras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pildora {
+  padding: 8px 16px;
+  border: 1px solid var(--bosque);
+  border-radius: var(--radio-pildora);
+  background: var(--blanco);
+  color: var(--bosque);
+  font-family: var(--fuente);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pildora--activa {
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+.publicar__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 393px;
+  flex-shrink: 0;
+}
+
+.vista-previa {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--blanco);
+}
+
+.vista-previa__titulo {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.vista-previa__detalle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--pizarra);
+}
+
+.vista-previa__pie {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.vista-previa__paga {
+  font-size: 12px;
+  color: var(--pizarra);
+}
+
+.vista-previa__precio {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--esmeralda);
+}
+
+.consejos {
+  margin-top: 4px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+.consejos__titulo {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--lima);
+}
+
+.consejos ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.consejos li::before {
+  content: '· ';
+}
+
 /* En pantallas angostas, los dos paneles van uno arriba del otro */
 @media (max-width: 900px) {
+  .hero__contenido,
+  .detalle__columnas,
+  .publicar__columnas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__titulo,
+  .detalle__titulo,
+  .publicar__titulo {
+    font-size: 40px;
+  }
+
+  .hero__datos,
+  .detalle__lateral,
+  .publicar__lateral {
+    width: 100%;
+  }
+
+  .categorias {
+    flex-wrap: wrap;
+  }
+
+  .categoria {
+    flex: 1 1 140px;
+  }
+
+  .detalle__datos,
+  .fila-campos {
+    flex-direction: column;
+  }
+
+  .publicar__formulario {
+    padding: 20px;
+  }
+
   .ingresar {
     flex-direction: column;
   }
