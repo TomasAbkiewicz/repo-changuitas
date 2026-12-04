@@ -1,0 +1,19 @@
+/* Tokens de diseño (colores y tipografía) tomados del Figma. */
+:root {
+  --bosque: #004225;        /* header, botones principales */
+  --bosque-oscuro: #013A20;
+  --esmeralda: #008248;     /* precios, textos destacados */
+  --lima: #E2F64B;          /* hero, números, estado Asignada */
+  --rosa: #F8B8EC;          /* botón Publicar, estado Con postulantes */
+  --crema: #F2EFE9;         /* fondos de sección */
+  --blanco: #FFFFFF;
+  --carbon: #121212;        /* texto principal */
+  --pizarra: #555555;       /* texto secundario */
+  --borde: #E6E4DF;
+  --gris: #F3F3F3;          /* botón fantasma */
+
+  --fuente: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --radio-pildora: 9999px;  /* botones y etiquetas */
+  --radio-tarjeta: 20px;    /* tarjetas */
+  --ancho-maximo: 1200px;
+}

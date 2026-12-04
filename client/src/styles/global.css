@@ -1,0 +1,117 @@
+/* Estilos generales de la app. Los colores salen de tokens.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--carbon);
+  background: var(--blanco);
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Contenedor centrado */
+.contenedor {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* "Ceja": texto chico en mayúsculas arriba de los títulos */
+.ceja {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
+/* Tarjeta: plana, con borde de 1px y sin sombra */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 24px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+.header__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.header__logo {
+  color: var(--lima);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+/* ---------- Botón ---------- */
+.boton {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pildora);
+  padding: 12px 22px;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.boton--bosque   { background: var(--bosque); color: var(--blanco); }
+.boton--lima     { background: var(--lima);   color: var(--carbon); }
+.boton--rosa     { background: var(--rosa);   color: var(--carbon); }
+.boton--fantasma { background: var(--gris);   color: var(--carbon); }
+.boton--borde    { background: transparent;   color: var(--bosque); border-color: var(--bosque); }
+
+/* ---------- Estado de una changa ---------- */
+.estado {
+  display: inline-block;
+  border-radius: var(--radio-pildora);
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.estado--publicada       { background: var(--crema); color: var(--bosque); }
+.estado--con_postulantes { background: var(--rosa);  color: var(--carbon); }
+.estado--asignada        { background: var(--lima);  color: var(--carbon); }
+.estado--realizada       { background: var(--bosque); color: var(--blanco); }
+.estado--calificada      { background: var(--bosque-oscuro); color: var(--lima); }
+.estado--cancelada       { background: var(--gris);  color: var(--pizarra); }
+
+/* ---------- Campo (label + input) ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input {
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: var(--fuente);
+  font-size: 15px;
+}
