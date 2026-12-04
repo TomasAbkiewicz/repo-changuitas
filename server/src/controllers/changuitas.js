@@ -102,11 +102,13 @@ async function obtenerChanguita(req, res) {
             (SELECT ROUND(AVG(puntaje), 1)::float FROM calificacion WHERE destinatario_id = u.id) AS reputacion,
             (SELECT COUNT(*)::int FROM calificacion WHERE destinatario_id = u.id) AS "cantidadCalificaciones",
             (SELECT COUNT(*)::int FROM postulacion p
-              WHERE p.changuita_id = c.id AND p.estado <> 'retirada') AS "cantidadPostulantes"
+              WHERE p.changuita_id = c.id AND p.estado <> 'retirada') AS "cantidadPostulantes",
+            c.ayudante_id AS "ayudanteId", a.nombre AS "ayudanteNombre", a.apellido AS "ayudanteApellido"
      FROM changuita c
      JOIN usuario u ON u.id = c.solicitante_id
      JOIN barrio b ON b.id = u.barrio_id
      JOIN categoria cat ON cat.id = c.categoria_id
+     LEFT JOIN usuario a ON a.id = c.ayudante_id   -- LEFT: si todavía no hay ayudante, viene null
      WHERE c.id = $1`,
     [id]
   );
@@ -142,4 +144,4 @@ async function obtenerChanguita(req, res) {
   });
 }
 
-module.exports = { listarChanguitas, publicarChanguita, obtenerChanguita };
+module.exports = { listarChanguitas, publicarChanguita, obtenerChanguita, esBarrioVisible };

@@ -21,6 +21,19 @@ function validarTexto(valor, nombreCampo, minimo, maximo) {
   return texto;
 }
 
+// Texto opcional (por ejemplo, el mensaje de una postulación).
+// Si viene vacío devuelve null; si viene, lo limpia y controla el máximo.
+function validarTextoOpcional(valor, nombreCampo, maximo) {
+  if (valor === undefined || valor === null || String(valor).trim() === '') {
+    return null;
+  }
+  const texto = limpiarTexto(valor);
+  if (texto.length > maximo) {
+    throw new ErrorHttp(400, `El campo ${nombreCampo} puede tener como máximo ${maximo} caracteres`);
+  }
+  return texto;
+}
+
 // Email con formato algo@algo.algo. Lo devuelve en minúsculas.
 function validarEmail(valor) {
   const email = validarTexto(valor, 'email', 3, 120).toLowerCase();
@@ -91,5 +104,5 @@ function validarFecha(valor) {
 }
 
 module.exports = {
-  limpiarTexto, validarTexto, validarEmail, validarPassword, validarId, validarPrecio, validarFecha,
+  limpiarTexto, validarTexto, validarTextoOpcional, validarEmail, validarPassword, validarId, validarPrecio, validarFecha,
 };

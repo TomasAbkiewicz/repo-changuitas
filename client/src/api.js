@@ -81,3 +81,29 @@ export function obtenerChanguita(id) {
 export function publicarChanguita(datos) {
   return pedir('/changuitas', { method: 'POST', body: JSON.stringify(datos) });
 }
+
+// ---------- Postulaciones ----------
+// mensaje es opcional. Devuelve { id } de la postulación nueva
+export function postularme(changuitaId, mensaje) {
+  return pedir(`/changuitas/${changuitaId}/postulaciones`, {
+    method: 'POST',
+    body: JSON.stringify({ mensaje }),
+  });
+}
+
+export function retirarPostulacion(postulacionId) {
+  return pedir(`/postulaciones/${postulacionId}`, { method: 'DELETE' });
+}
+
+// Solo el dueño de la changa
+export function obtenerPostulantes(changuitaId) {
+  return pedir(`/changuitas/${changuitaId}/postulaciones`);
+}
+
+// Solo el dueño de la changa
+export function elegirAyudante(changuitaId, postulacionId) {
+  return pedir(`/changuitas/${changuitaId}/asignacion`, {
+    method: 'POST',
+    body: JSON.stringify({ postulacionId }),
+  });
+}

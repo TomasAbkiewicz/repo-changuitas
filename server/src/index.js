@@ -7,6 +7,7 @@ const rutasAuth = require('./routes/auth');
 const rutasBarrios = require('./routes/barrios');
 const rutasCategorias = require('./routes/categorias');
 const rutasChanguitas = require('./routes/changuitas');
+const rutasPostulaciones = require('./routes/postulaciones');
 const rutasMe = require('./routes/me');
 const { rutaNoEncontrada, manejarErrores } = require('./middlewares/errores');
 
@@ -24,6 +25,7 @@ app.use('/categorias', rutasCategorias);
 
 // Rutas que necesitan token (el middleware auth está dentro de cada archivo de rutas)
 app.use('/changuitas', rutasChanguitas);
+app.use('/postulaciones', rutasPostulaciones);
 app.use('/me', rutasMe);
 
 // Si ninguna ruta coincidió → 404

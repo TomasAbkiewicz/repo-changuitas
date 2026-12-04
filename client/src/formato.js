@@ -40,6 +40,22 @@ export function colorDeAvatar(id) {
   return colores[id % colores.length];
 }
 
+// Minutos que pasaron → "hace 20 minutos", "hace 3 horas", "hace 2 días"
+export function formatearHace(minutos) {
+  if (minutos < 1) {
+    return 'recién';
+  }
+  if (minutos < 60) {
+    return minutos === 1 ? 'hace 1 minuto' : `hace ${minutos} minutos`;
+  }
+  const horas = Math.floor(minutos / 60);
+  if (horas < 24) {
+    return horas === 1 ? 'hace 1 hora' : `hace ${horas} horas`;
+  }
+  const dias = Math.floor(horas / 24);
+  return dias === 1 ? 'hace 1 día' : `hace ${dias} días`;
+}
+
 // 4.8 → "★ 4,8"   ·   null → "Sin calificaciones"
 export function formatearReputacion(reputacion) {
   if (reputacion === null) {

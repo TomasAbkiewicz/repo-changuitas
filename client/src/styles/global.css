@@ -79,6 +79,20 @@ p {
 
 .avatar-circulo--mediano { width: 44px; height: 44px; font-size: 16px; }
 .avatar-circulo--grande  { width: 56px; height: 56px; font-size: 20px; }
+.avatar-circulo--muy-grande { width: 64px; height: 64px; font-size: 27px; }
+
+/* Varios avatares encimados (resumen de postulantes) */
+.avatares {
+  display: flex;
+}
+
+.avatares .avatar-circulo {
+  border: 2px solid var(--blanco);
+}
+
+.avatares .avatar-circulo + .avatar-circulo {
+  margin-left: -14px;
+}
 .avatar-circulo--lima    { background: var(--lima); }
 .avatar-circulo--rosa    { background: var(--rosa); }
 .avatar-circulo--crema   { background: var(--crema); }
@@ -821,6 +835,126 @@ p {
   margin-bottom: 12px;
 }
 
+.tarjeta-precio .boton + .tarjeta-precio__nota {
+  margin-top: 20px;
+}
+
+/* Cómo está mi postulación (dentro de la tarjeta lima) */
+.aviso-postulacion {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--blanco);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.aviso-postulacion__titulo {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.aviso-postulacion__mensaje {
+  margin: 6px 0;
+  color: var(--pizarra);
+}
+
+/* ---------- Pantalla 6: Postulantes ---------- */
+.postulantes {
+  padding-bottom: 80px;
+}
+
+.postulantes__titulo {
+  margin: 0 0 8px;
+  font-size: 52px;
+}
+
+.postulantes__bajada {
+  font-size: 17px;
+  color: var(--pizarra);
+}
+
+.postulantes__aviso {
+  margin: 24px 0;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: var(--crema);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.postulantes__grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.postulante {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+}
+
+/* La que no eligieron se ve más apagada */
+.postulante--apagado {
+  opacity: 0.6;
+}
+
+.postulante__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.postulante__quien {
+  flex: 1;
+}
+
+.postulante__nombre {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.postulante__detalle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--pizarra);
+}
+
+.postulante__mensaje {
+  flex: 1;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--crema);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.postulante__botones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* "★ 4,9" en lima, o "Nuevo" en gris si todavía no tiene calificaciones */
+.pildora-reputacion {
+  padding: 6px 16px;
+  border-radius: var(--radio-pildora);
+  background: var(--lima);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pildora-reputacion--nuevo {
+  background: var(--gris);
+  font-size: 12px;
+}
+
 /* Versión lima (vista postulante): el precio va en verde oscuro sobre lima */
 .tarjeta-precio--lima {
   border-color: var(--lima);
@@ -829,6 +963,11 @@ p {
 
 .tarjeta-precio--lima .tarjeta-precio__monto {
   color: var(--bosque);
+}
+
+/* La etiqueta "Asignada" es lima: sobre la tarjeta lima la ponemos en blanco para que se vea */
+.tarjeta-precio--lima .estado--asignada {
+  background: var(--blanco);
 }
 
 /* ---------- Pantalla 5: Publicar changa ---------- */
@@ -1007,6 +1146,19 @@ p {
 
   .publicar__formulario {
     padding: 20px;
+  }
+
+  .postulantes__titulo {
+    font-size: 40px;
+  }
+
+  .postulantes__grilla {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-persona,
+  .postulante__botones {
+    flex-wrap: wrap;
   }
 
   .ingresar {
