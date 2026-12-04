@@ -15,6 +15,10 @@ h1, h2, h3 {
   letter-spacing: -0.03em;
 }
 
+p {
+  margin: 0;
+}
+
 /* Contenedor centrado */
 .contenedor {
   max-width: var(--ancho-maximo);
@@ -31,12 +35,37 @@ h1, h2, h3 {
   color: var(--pizarra);
 }
 
+.ceja--lima {
+  color: var(--lima);
+}
+
 /* Tarjeta: plana, con borde de 1px y sin sombra */
 .tarjeta {
   background: var(--blanco);
   border: 1px solid var(--borde);
   border-radius: var(--radio-tarjeta);
   padding: 24px;
+}
+
+/* Botón que se ve como un link de texto */
+.enlace {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--bosque);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Mensaje de error de un formulario */
+.mensaje-error {
+  background: var(--rosa);
+  color: var(--carbon);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* ---------- Header ---------- */
@@ -49,30 +78,78 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
 .header__logo {
   color: var(--lima);
   font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.03em;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.header__navegacion {
+  display: flex;
+  gap: 28px;
+}
+
+.header__link {
+  color: var(--blanco);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header__link--activo {
+  color: var(--lima);
+}
+
+.header__acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Círculo con la inicial del usuario */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-pildora);
+  background: var(--lima);
+  color: var(--bosque);
+  font-weight: 800;
+  font-size: 15px;
   text-decoration: none;
 }
 
 /* ---------- Botón ---------- */
 .boton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid transparent;
   border-radius: var(--radio-pildora);
-  padding: 12px 22px;
+  padding: 14px 24px;
   font-family: var(--fuente);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
+  white-space: nowrap;
 }
 
+.boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.boton--ancho    { width: 100%; }
 .boton--bosque   { background: var(--bosque); color: var(--blanco); }
 .boton--lima     { background: var(--lima);   color: var(--carbon); }
 .boton--rosa     { background: var(--rosa);   color: var(--carbon); }
@@ -99,19 +176,208 @@ h1, h2, h3 {
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: 8px;
+  width: 100%;
 }
 
 .campo label {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--carbon);
 }
 
-.campo input {
+.campo input,
+.campo select {
+  height: 52px;
   border: 1px solid var(--borde);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 14px;
+  padding: 0 16px;
+  background: var(--blanco);
   font-family: var(--fuente);
   font-size: 15px;
+  color: var(--carbon);
+}
+
+.campo input::placeholder {
+  color: var(--pizarra);
+}
+
+/* Dos campos lado a lado (ej: Nombre y Apellido) */
+.fila-campos {
+  display: flex;
+  gap: 16px;
+}
+
+/* ---------- Pestañas (ej: Ingresar / Crear cuenta) ---------- */
+.pestanias {
+  display: flex;
+  width: 100%;
+  padding: 4px;
+  background: var(--gris);
+  border-radius: var(--radio-pildora);
+}
+
+.pestanias__opcion {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  font-family: var(--fuente);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pizarra);
+  cursor: pointer;
+}
+
+.pestanias__opcion--activa {
+  background: var(--blanco);
+  color: var(--carbon);
+}
+
+/* ---------- Logo (posiciones tomadas del Figma, caja de 420 × 96) ---------- */
+.logo {
+  position: relative;
+  width: 420px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.logo img,
+.logo span {
+  position: absolute;
+}
+
+.logo__globo-verde { left: 35.5px; top: 11.75px; }
+.logo__tilde       { left: 50.2px; top: 16.4px; }
+.logo__globo-rosa  { left: 10.5px; top: 35.5px; }
+
+.logo__pregunta {
+  left: 28.6px;
+  top: 38px;
+  width: 17px;
+  text-align: center;
+  font-size: 27.5px;
+  font-weight: 700;
+  color: var(--bosque);
+}
+
+.logo__texto {
+  left: 102px;
+  top: 14px;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--blanco);
+}
+
+/* ---------- Pantalla 1: Ingresar / Crear cuenta ---------- */
+.ingresar {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Panel verde de la izquierda */
+.ingresar__marca {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 56px 64px;
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+.ingresar__mensaje {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ingresar__titulo-marca {
+  margin: 0;
+  font-size: 60px;
+  line-height: 1.05;
+}
+
+.ingresar__bajada {
+  max-width: 460px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.ingresar__metricas {
+  display: flex;
+  gap: 48px;
+  font-size: 14px;
+}
+
+.ingresar__numero {
+  margin-bottom: 4px;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--lima);
+}
+
+/* Panel blanco de la derecha */
+.ingresar__panel-formulario {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+}
+
+.ingresar__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.ingresar__encabezado h2 {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+
+.ingresar__encabezado p,
+.ingresar__cambiar {
+  font-size: 15px;
+  color: var(--pizarra);
+}
+
+.ingresar__cambiar {
+  font-size: 14px;
+  text-align: center;
+}
+
+/* En pantallas angostas, los dos paneles van uno arriba del otro */
+@media (max-width: 900px) {
+  .ingresar {
+    flex-direction: column;
+  }
+
+  .ingresar__marca {
+    padding: 32px 24px;
+  }
+
+  .ingresar__titulo-marca {
+    font-size: 40px;
+  }
+
+  .ingresar__metricas {
+    gap: 24px;
+  }
+
+  /* El logo mide 420px: en celular lo achicamos para que entre */
+  .logo {
+    zoom: 0.7;
+  }
+
+  /* El header pasa a dos renglones si no entra */
+  .header__contenido {
+    flex-wrap: wrap;
+  }
 }

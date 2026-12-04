@@ -1,12 +1,30 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { useSesion } from '../sesion';
 
-// Barra superior verde con el logo.
-// En el Sprint 2 se agregan el menú y los datos de la sesión.
+// Barra superior para el usuario logueado (componente "Header" del Figma).
 function Header() {
+  const { usuario } = useSesion();
+
+  // NavLink le pone la clase "activo" al link de la pantalla actual (se ve en lima)
+  const claseLink = ({ isActive }) => (isActive ? 'header__link header__link--activo' : 'header__link');
+
   return (
     <header className="header">
       <div className="contenedor header__contenido">
-        <Link to="/" className="header__logo">changuitas</Link>
+        <Link to="/" className="header__logo">CHANGUITAS</Link>
+
+        <nav className="header__navegacion">
+          <NavLink to="/" end className={claseLink}>Changas disponibles</NavLink>
+          <NavLink to="/mis-changuitas" className={claseLink}>Mis changas</NavLink>
+        </nav>
+
+        <div className="header__acciones">
+          <Link to="/publicar" className="boton boton--rosa">Publicar changa</Link>
+          {/* Avatar con la inicial del nombre: lleva a Mi perfil */}
+          <Link to="/mi-perfil" className="avatar" title="Mi perfil">
+            {usuario.nombre.charAt(0).toUpperCase()}
+          </Link>
+        </div>
       </div>
     </header>
   );

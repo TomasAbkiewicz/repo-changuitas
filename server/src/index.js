@@ -3,8 +3,10 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
+const rutasAuth = require('./routes/auth');
 const rutasBarrios = require('./routes/barrios');
 const rutasCategorias = require('./routes/categorias');
+const rutasMe = require('./routes/me');
 const { rutaNoEncontrada, manejarErrores } = require('./middlewares/errores');
 
 const app = express();
@@ -15,8 +17,12 @@ app.use(cors());
 app.use(express.json());
 
 // Rutas públicas (no necesitan token)
+app.use('/auth', rutasAuth);
 app.use('/barrios', rutasBarrios);
 app.use('/categorias', rutasCategorias);
+
+// Rutas que necesitan token (el middleware auth está dentro de cada archivo de rutas)
+app.use('/me', rutasMe);
 
 // Si ninguna ruta coincidió → 404
 app.use(rutaNoEncontrada);

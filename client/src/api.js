@@ -2,17 +2,31 @@
 // La dirección del servidor sale de la variable VITE_API_URL (archivo .env del cliente).
 const URL_API = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
-// Función base: hace el fetch, convierte la respuesta a JSON
-// y si el servidor respondió con error, lanza ese mensaje.
-async function pedir(ruta, opciones = {}) {
-  const respuesta = await fetch(URL_API + ruta, {
-    ...opciones,
-    headers: {
-      'Content-Type': 'application/json',
-      ...opciones.headers,
-    },
-  });
+// ---------- Token de sesión ----------
+// Se guarda en localStorage para que la sesión siga abierta al recargar la página.
+export function obtenerToken() {
+  return localStorage.getItem('token');
+}
 
+export function guardarToken(token) {
+  localStorage.setItem('token', token);
+}
+
+export function borrarToken() {
+  localStorage.removeItem('token');
+}
+
+// ---------- Función base ----------
+// Hace el fetch, convierte la respuesta a JSON y, si el servidor respondió
+// con error, lanza ese mensaje. Si hay token, lo manda en el header.
+async function pedir(ruta, opciones = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = obtenerToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const respuesta = await fetch(URL_API + ruta, { ...opciones, headers });
   const datos = await respuesta.json();
 
   if (!respuesta.ok) {
@@ -23,10 +37,28 @@ async function pedir(ruta, opciones = {}) {
   return datos;
 }
 
+// ---------- Barrios y categorías ----------
 export function obtenerBarrios() {
   return pedir('/barrios');
 }
 
 export function obtenerCategorias() {
   return pedir('/categorias');
+}
+
+// ---------- Cuentas ----------
+// datos = { nombre, apellido, email, password, barrioId }
+// Devuelve { token, usuario }
+export function registrarse(datos) {
+  return pedir('/auth/registro', { method: 'POST', body: JSON.stringify(datos) });
+}
+
+// Devuelve { token, usuario }
+export function ingresar(email, password) {
+  return pedir('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+}
+
+// Datos del usuario que inició sesión
+export function obtenerMisDatos() {
+  return pedir('/me');
 }
