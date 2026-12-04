@@ -107,3 +107,37 @@ export function elegirAyudante(changuitaId, postulacionId) {
     body: JSON.stringify({ postulacionId }),
   });
 }
+
+// ---------- Cierre de una changa ----------
+// estado: 'realizada' o 'cancelada' (solo el dueño)
+export function cambiarEstado(changuitaId, estado) {
+  return pedir(`/changuitas/${changuitaId}/estado`, {
+    method: 'PATCH',
+    body: JSON.stringify({ estado }),
+  });
+}
+
+// puntaje: 1 a 5. comentario es opcional
+export function calificar(changuitaId, puntaje, comentario) {
+  return pedir(`/changuitas/${changuitaId}/calificaciones`, {
+    method: 'POST',
+    body: JSON.stringify({ puntaje, comentario }),
+  });
+}
+
+// ---------- Perfiles ----------
+// Perfil público de cualquier usuario (reputación, métricas, comentarios y changas abiertas)
+export function obtenerPerfil(usuarioId) {
+  return pedir(`/usuarios/${usuarioId}`);
+}
+
+// datos = { nombre, apellido, email, telefono, barrioId, passwordActual?, passwordNueva? }
+// Devuelve mis datos actualizados
+export function actualizarMisDatos(datos) {
+  return pedir('/me', { method: 'PUT', body: JSON.stringify(datos) });
+}
+
+// tipo: 'publicadas' o 'postulaciones'
+export function obtenerMisChanguitas(tipo) {
+  return pedir(`/me/changuitas?tipo=${tipo}`);
+}

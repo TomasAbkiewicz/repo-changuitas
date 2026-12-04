@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { obtenerChanguita, obtenerPostulantes, postularme, retirarPostulacion } from '../api';
+import {
+  obtenerChanguita, obtenerPostulantes, postularme, retirarPostulacion, cambiarEstado,
+} from '../api';
 import {
   formatearPrecio, formatearFecha, formatearDiaMes, formatearHace, nombreCorto, formatearReputacion, colorDeAvatar,
 } from '../formato';
@@ -77,6 +79,22 @@ function Detalle() {
     setEnviando(false);
   }
 
+  // Dueño: pasa la changa a 'realizada' o 'cancelada' (pregunta antes de hacerlo)
+  async function cambiarA(nuevoEstado, pregunta) {
+    if (!window.confirm(pregunta)) {
+      return;
+    }
+    setErrorAccion('');
+    setEnviando(true);
+    try {
+      await cambiarEstado(id, nuevoEstado);
+      await recargar();
+    } catch (err) {
+      setErrorAccion(err.message);
+    }
+    setEnviando(false);
+  }
+
   if (error) {
     return (
       <main className="contenedor detalle">
@@ -92,8 +110,14 @@ function Detalle() {
   }
 
   const esDuenio = changuita.esDuenio;
-  const estaAbierta = changuita.estado === 'publicada' || changuita.estado === 'con_postulantes';
+  const estado = changuita.estado;
+  const estaAbierta = estado === 'publicada' || estado === 'con_postulantes';
   const miPostulacion = changuita.miPostulacion;
+  // Regla 9: se puede cancelar mientras no esté realizada, calificada o ya cancelada
+  const sePuedeCancelar = estaAbierta || estado === 'asignada';
+  // Califican el dueño y el ayudante elegido, una vez, cuando la changa está realizada
+  const participo = esDuenio || (miPostulacion && miPostulacion.estado === 'seleccionada');
+  const puedoCalificar = participo && estado === 'realizada' && !changuita.yaCalifique;
 
   // Texto de "Dónde": el barrio de quien publica (no calculamos cuadras)
   let donde = changuita.barrio;
@@ -147,20 +171,41 @@ function Detalle() {
             <p className="tarjeta-precio__etiqueta">Pagás</p>
             <p className="tarjeta-precio__monto">{formatearPrecio(changuita.precio)}</p>
 
-            {changuita.estado === 'con_postulantes' && (
+            {estado === 'con_postulantes' && (
               <Link to={`/changuitas/${id}/postulantes`} className="boton boton--bosque boton--ancho">
                 Elegir ayudante
               </Link>
             )}
 
-            {estaAbierta && (
-              <p className="tarjeta-precio__nota">
-                Cuando elijas a alguien, el resto de las postulaciones quedan como no seleccionadas.
-              </p>
+            {estado === 'asignada' && (
+              <Boton
+                ancho
+                disabled={enviando}
+                onClick={() => cambiarA('realizada', `¿${changuita.ayudanteNombre} ya terminó la changa?`)}
+              >
+                Marcar como realizada
+              </Boton>
             )}
-            {changuita.estado === 'asignada' && (
-              <p className="tarjeta-precio__nota">Ya elegiste ayudante para esta changa.</p>
+
+            {puedoCalificar && (
+              <Link to={`/changuitas/${id}/calificar`} className="boton boton--lima boton--ancho">
+                Calificar a {changuita.ayudanteNombre}
+              </Link>
             )}
+
+            {sePuedeCancelar && (
+              <button
+                type="button"
+                className="enlace tarjeta-precio__cancelar"
+                disabled={enviando}
+                onClick={() => cambiarA('cancelada', '¿Seguro que querés cancelar esta changa? No se puede deshacer.')}
+              >
+                Cancelar changa
+              </button>
+            )}
+
+            <p className="tarjeta-precio__nota">{notaDelDuenio(changuita)}</p>
+            {errorAccion && <p className="mensaje-error">{errorAccion}</p>}
           </aside>
         ) : (
           <aside className="detalle__lateral tarjeta-precio tarjeta-precio--lima">
@@ -191,14 +236,32 @@ function Detalle() {
               <p className="aviso-postulacion">Esta changa ya no recibe postulaciones.</p>
             )}
 
+            {/* Me había postulado, pero el dueño canceló la changa */}
+            {miPostulacion && estado === 'cancelada' && (
+              <div className="aviso-postulacion">
+                <p className="aviso-postulacion__titulo">Se canceló la changa</p>
+                <p>{changuita.solicitanteNombre} canceló esta changa.</p>
+              </div>
+            )}
+
             {/* Ya me postulé: muestro cómo está mi postulación */}
-            {miPostulacion && (
+            {miPostulacion && estado !== 'cancelada' && (
               <EstadoMiPostulacion
                 postulacion={miPostulacion}
+                estadoChanguita={estado}
                 nombreDuenio={changuita.solicitanteNombre}
                 onRetirar={retirarme}
                 enviando={enviando}
               />
+            )}
+
+            {puedoCalificar && (
+              <Link to={`/changuitas/${id}/calificar`} className="boton boton--bosque boton--ancho">
+                Calificar a {changuita.solicitanteNombre}
+              </Link>
+            )}
+            {participo && changuita.yaCalifique && (
+              <p className="tarjeta-precio__nota">Ya calificaste a {changuita.solicitanteNombre}.</p>
             )}
 
             {errorAccion && <p className="mensaje-error">{errorAccion}</p>}
@@ -207,6 +270,26 @@ function Detalle() {
       </div>
     </main>
   );
+}
+
+// Vista dueño: texto chico abajo de los botones, según en qué estado está la changa
+function notaDelDuenio(changuita) {
+  const ayudante = changuita.ayudanteNombre;
+  if (changuita.estado === 'asignada') {
+    return `Cuando ${ayudante} termine, marcala como realizada para poder calificarse.`;
+  }
+  if (changuita.estado === 'realizada') {
+    return changuita.yaCalifique
+      ? `Ya calificaste a ${ayudante}. Falta que ${ayudante} te califique a vos.`
+      : `Contá cómo te fue con ${ayudante}.`;
+  }
+  if (changuita.estado === 'calificada') {
+    return 'Changa terminada: ya se calificaron los dos.';
+  }
+  if (changuita.estado === 'cancelada') {
+    return 'Cancelaste esta changa.';
+  }
+  return 'Cuando elijas a alguien, el resto de las postulaciones quedan como no seleccionadas.';
 }
 
 // Vista postulante: tarjeta con quien publicó la changa
@@ -221,7 +304,8 @@ function TarjetaSolicitante({ changuita }) {
           </p>
           <p className="tarjeta-persona__detalle">
             {formatearReputacion(changuita.reputacion)}
-            {changuita.cantidadCalificaciones > 0 && ` · ${changuita.cantidadCalificaciones} calificaciones`}
+            {changuita.cantidadCalificaciones === 1 && ' · 1 calificación'}
+            {changuita.cantidadCalificaciones > 1 && ` · ${changuita.cantidadCalificaciones} calificaciones`}
             {' · '}{changuita.barrio}
           </p>
         </div>
@@ -276,7 +360,7 @@ function ResumenPostulantes({ changuita, postulantes }) {
 }
 
 // Vista postulante: cómo está mi postulación (y botón para retirarla si sigue pendiente)
-function EstadoMiPostulacion({ postulacion, nombreDuenio, onRetirar, enviando }) {
+function EstadoMiPostulacion({ postulacion, estadoChanguita, nombreDuenio, onRetirar, enviando }) {
   if (postulacion.estado === 'pendiente') {
     return (
       <>
@@ -298,11 +382,16 @@ function EstadoMiPostulacion({ postulacion, nombreDuenio, onRetirar, enviando })
     retirada: { titulo: 'Retiraste tu postulación', texto: 'Ya no participás de esta changa.' },
   };
   const textos = TEXTOS[postulacion.estado];
+  let texto = textos.texto;
+  // Si me eligieron y la changa ya se hizo, lo aviso
+  if (postulacion.estado === 'seleccionada' && estadoChanguita !== 'asignada') {
+    texto = `${nombreDuenio} marcó la changa como realizada.`;
+  }
 
   return (
     <div className="aviso-postulacion">
       <p className="aviso-postulacion__titulo">{textos.titulo}</p>
-      <p>{textos.texto}</p>
+      <p>{texto}</p>
     </div>
   );
 }

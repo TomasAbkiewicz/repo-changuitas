@@ -1,6 +1,6 @@
 const express = require('express');
 const verificarToken = require('../middlewares/auth');
-const { obtenerMisDatos } = require('../controllers/me');
+const { obtenerMisDatos, actualizarMisDatos, listarMisChanguitas } = require('../controllers/me');
 
 const router = express.Router();
 
@@ -8,5 +8,7 @@ const router = express.Router();
 router.use(verificarToken);
 
 router.get('/', obtenerMisDatos);
+router.put('/', actualizarMisDatos);
+router.get('/changuitas', listarMisChanguitas);
 
 module.exports = router;

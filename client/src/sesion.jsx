@@ -34,8 +34,13 @@ export function SesionProvider({ children }) {
     setUsuario(null);
   }
 
+  // Se llama después de editar Mi perfil, para que el Header y el resto vean los datos nuevos
+  function actualizarUsuario(datosUsuario) {
+    setUsuario(datosUsuario);
+  }
+
   return (
-    <SesionContext.Provider value={{ usuario, cargando, iniciarSesion, cerrarSesion }}>
+    <SesionContext.Provider value={{ usuario, cargando, iniciarSesion, cerrarSesion, actualizarUsuario }}>
       {children}
     </SesionContext.Provider>
   );

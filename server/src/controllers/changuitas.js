@@ -127,6 +127,13 @@ async function obtenerChanguita(req, res) {
 
   const esDuenio = changuita.solicitanteId === usuario.id;
 
+  // ¿Ya califiqué en esta changa? (para mostrar o no el botón "Calificar")
+  const calificacion = await pool.query(
+    'SELECT id FROM calificacion WHERE changuita_id = $1 AND autor_id = $2',
+    [id, usuario.id]
+  );
+  const yaCalifique = calificacion.rows.length > 0;
+
   // Regla 1: solo la ve el dueño, alguien que ya se postuló,
   // o alguien de un barrio que sea el mismo o limítrofe.
   if (!esDuenio && !miPostulacion) {
@@ -141,7 +148,57 @@ async function obtenerChanguita(req, res) {
     esLimitrofe: changuita.barrioId !== usuario.barrioId,
     esDuenio,
     miPostulacion,
+    yaCalifique,
   });
 }
 
-module.exports = { listarChanguitas, publicarChanguita, obtenerChanguita, esBarrioVisible };
+// Desde qué estados se puede pasar a cada estado nuevo (tabla de la sección 4 del CLAUDE.md).
+// Regla 9: no se puede cancelar una changa realizada o calificada.
+const TRANSICIONES = {
+  realizada: ['asignada'],
+  cancelada: ['publicada', 'con_postulantes', 'asignada'],
+};
+
+// PATCH /changuitas/:id/estado
+// Body: { estado: 'realizada' | 'cancelada' }. Solo el dueño (regla 6).
+async function cambiarEstado(req, res) {
+  const id = validarId(req.params.id, 'id');
+  const nuevoEstado = (req.body || {}).estado;
+
+  // Solo se aceptan estos dos estados: los demás los cambia el sistema solo
+  if (!TRANSICIONES[nuevoEstado]) {
+    throw new ErrorHttp(400, 'El estado tiene que ser "realizada" o "cancelada"');
+  }
+
+  const resultado = await pool.query(
+    'SELECT solicitante_id AS "solicitanteId", estado FROM changuita WHERE id = $1',
+    [id]
+  );
+  const changuita = resultado.rows[0];
+  if (!changuita) {
+    throw new ErrorHttp(404, 'La changa no existe');
+  }
+  if (changuita.solicitanteId !== req.usuario.id) {
+    throw new ErrorHttp(403, 'Solo el dueño de la changa puede cambiar su estado');
+  }
+
+  // ¿Se puede pasar del estado actual al nuevo?
+  if (!TRANSICIONES[nuevoEstado].includes(changuita.estado)) {
+    throw new ErrorHttp(422, `Una changa "${changuita.estado}" no puede pasar a "${nuevoEstado}"`);
+  }
+
+  // El "AND estado = $3" evita pisar un cambio que haya pasado mientras tanto
+  const actualizada = await pool.query(
+    'UPDATE changuita SET estado = $2 WHERE id = $1 AND estado = $3',
+    [id, nuevoEstado, changuita.estado]
+  );
+  if (actualizada.rowCount === 0) {
+    throw new ErrorHttp(422, 'La changa cambió de estado mientras tanto. Volvé a intentarlo.');
+  }
+
+  res.json({ id, estado: nuevoEstado });
+}
+
+module.exports = {
+  listarChanguitas, publicarChanguita, obtenerChanguita, cambiarEstado, esBarrioVisible,
+};

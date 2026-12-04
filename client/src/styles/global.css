@@ -80,6 +80,8 @@ p {
 .avatar-circulo--mediano { width: 44px; height: 44px; font-size: 16px; }
 .avatar-circulo--grande  { width: 56px; height: 56px; font-size: 20px; }
 .avatar-circulo--muy-grande { width: 64px; height: 64px; font-size: 27px; }
+.avatar-circulo--enorme  { width: 88px; height: 88px; font-size: 37px; }
+.avatar-circulo--gigante { width: 128px; height: 128px; font-size: 54px; }
 
 /* Varios avatares encimados (resumen de postulantes) */
 .avatares {
@@ -119,6 +121,16 @@ p {
 /* Mensaje de error de un formulario */
 .mensaje-error {
   background: var(--rosa);
+  color: var(--carbon);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Mensaje de que algo salió bien (ej: "Guardamos tus cambios") */
+.mensaje-exito {
+  background: var(--lima);
   color: var(--carbon);
   border-radius: 12px;
   padding: 10px 14px;
@@ -227,8 +239,12 @@ p {
 .estado--con_postulantes { background: var(--rosa);  color: var(--carbon); }
 .estado--asignada        { background: var(--lima);  color: var(--carbon); }
 .estado--realizada       { background: var(--bosque); color: var(--blanco); }
-.estado--calificada      { background: var(--bosque-oscuro); color: var(--lima); }
+.estado--calificada      { background: var(--crema); color: var(--bosque); }
 .estado--cancelada       { background: var(--gris);  color: var(--pizarra); }
+/* Estados de una postulación (Mis changas → Me postulé) */
+.estado--pendiente       { background: var(--blanco); color: var(--bosque); box-shadow: inset 0 0 0 1px var(--bosque); }
+.estado--no_seleccionada,
+.estado--retirada        { background: var(--gris);  color: var(--pizarra); }
 
 /* ---------- Campo (label + input) ---------- */
 .campo {
@@ -839,6 +855,24 @@ p {
   margin-top: 20px;
 }
 
+.tarjeta-precio .boton + .boton {
+  margin-top: 8px;
+}
+
+/* Link "Cancelar changa" (vista dueño) */
+.tarjeta-precio__cancelar {
+  align-self: center;
+  margin: 12px 0 8px;
+  color: var(--pizarra);
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.tarjeta-precio .mensaje-error {
+  width: 100%;
+  margin-top: 12px;
+}
+
 /* Cómo está mi postulación (dentro de la tarjeta lima) */
 .aviso-postulacion {
   width: 100%;
@@ -1110,6 +1144,462 @@ p {
   content: '· ';
 }
 
+/* ---------- Pantalla 7: Mis changas ---------- */
+.mis-changas {
+  padding-bottom: 80px;
+}
+
+.mis-changas__titulo {
+  margin: 48px 0 24px;
+  font-size: 52px;
+}
+
+.mis-changas__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Pestañas con la opción activa en verde (en Ingresar la activa es blanca) */
+.pestanias--bosque {
+  width: 400px;
+}
+
+.pestanias--bosque .pestanias__opcion {
+  font-size: 15px;
+  color: var(--carbon);
+}
+
+.pestanias--bosque .pestanias__opcion--activa {
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+/* Filtros Todas / Activas / Terminadas */
+.filtros {
+  display: flex;
+  gap: 4px;
+}
+
+.filtro {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pildora);
+  background: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--carbon);
+  cursor: pointer;
+}
+
+.filtro--activo {
+  border-color: var(--carbon);
+  background: var(--carbon);
+  color: var(--blanco);
+}
+
+.tabla-mis-changas {
+  min-width: 820px;
+}
+
+/* Columnas: changa / estado / precio / acción */
+.fila-mi-changa {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 24px;
+  border-top: 1px solid var(--borde);
+}
+
+.tabla-changas__encabezado.fila-mi-changa {
+  border-top: none;
+}
+
+.fila-mi-changa__titulo {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.fila-mi-changa__detalle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--pizarra);
+}
+
+.fila-mi-changa__precio {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--esmeralda);
+}
+
+.fila-mi-changa__precio--apagado {
+  color: var(--pizarra);
+}
+
+.fila-mi-changa__accion {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fila-mi-changa__accion .boton {
+  min-width: 130px;
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* ---------- Pantalla 8: Calificar ---------- */
+.calificar {
+  min-height: calc(100vh - 72px);
+  padding: 56px 24px 80px;
+  background: var(--crema);
+}
+
+.calificar__tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 36px 48px;
+  border-radius: 24px;
+  background: var(--blanco);
+  text-align: center;
+}
+
+.calificar__tarjeta .avatar-circulo {
+  margin-top: 16px;
+}
+
+.calificar__titulo {
+  margin: 12px 0 0;
+  font-size: 34px;
+}
+
+.calificar__changa {
+  font-size: 15px;
+  color: var(--pizarra);
+}
+
+.estrellas {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.estrellas__boton {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.estrellas__boton img {
+  display: block;
+  width: 47px;
+  height: 45px;
+}
+
+.calificar__etiqueta {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bosque);
+}
+
+.calificar__tarjeta .campo {
+  text-align: left;
+}
+
+.calificar__tarjeta .boton {
+  margin-top: 12px;
+}
+
+.calificar__nota {
+  font-size: 13px;
+  color: var(--pizarra);
+}
+
+/* ---------- Pantalla 9: Perfil público ---------- */
+.perfil {
+  padding-bottom: 80px;
+}
+
+.perfil__error {
+  padding-top: 40px;
+}
+
+.perfil__banda {
+  padding: 72px 0 120px;
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+.perfil__banda-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.perfil__quien {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.perfil__nombre {
+  margin: 0 0 8px;
+  font-size: 52px;
+}
+
+.perfil__barrio {
+  font-size: 16px;
+}
+
+.perfil__reputacion {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  text-align: right;
+}
+
+.perfil__cantidad {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.perfil__numero {
+  font-size: 104px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--lima);
+}
+
+/* Estrellas chiquitas (comentarios y banda verde) */
+.estrellas-chicas {
+  display: flex;
+  gap: 4px;
+}
+
+.estrellas-chicas img {
+  width: 16px;
+  height: 16px;
+}
+
+.estrellas-chicas--banda {
+  justify-content: flex-end;
+}
+
+.estrellas-chicas--banda img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Las 3 métricas se montan sobre la banda verde */
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: -56px;
+}
+
+.metrica {
+  padding: 20px 24px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.metrica__numero {
+  margin-bottom: 4px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.metrica--lima   { background: var(--lima); }
+.metrica--rosa   { background: var(--rosa); }
+.metrica--blanco { background: var(--blanco); border-color: var(--borde); }
+.metrica--blanco .metrica__numero { color: var(--esmeralda); }
+
+.perfil__columnas {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  margin-top: 48px;
+}
+
+.perfil__comentarios {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.perfil__abiertas {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.perfil__subtitulo {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.perfil__vacio {
+  color: var(--pizarra);
+}
+
+.comentario {
+  padding: 22px 24px;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+}
+
+.comentario__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.comentario__autor {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.comentario__texto {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.comentario__changa {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--pizarra);
+}
+
+.changa-abierta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--lima);
+}
+
+.changa-abierta__titulo {
+  margin: 8px 0 20px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.changa-abierta__paga {
+  font-size: 13px;
+}
+
+.changa-abierta__precio {
+  margin-bottom: 12px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Pantalla 10: Mi perfil ---------- */
+.mi-perfil {
+  min-height: calc(100vh - 72px);
+  padding: 40px 0 80px;
+  background: var(--crema);
+}
+
+.mi-perfil__titulo {
+  margin: 0 0 24px;
+  font-size: 52px;
+}
+
+.mi-perfil__columnas {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Menú lateral */
+.menu-perfil {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--blanco);
+}
+
+.menu-perfil__opcion {
+  padding: 14px 20px;
+  border: none;
+  border-radius: var(--radio-pildora);
+  background: none;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--carbon);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-perfil__opcion--activa {
+  background: var(--bosque);
+  color: var(--blanco);
+}
+
+.menu-perfil__salir {
+  font-weight: 600;
+  color: var(--pizarra);
+}
+
+.mi-perfil__formulario {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px 40px;
+  border-radius: 24px;
+  background: var(--blanco);
+}
+
+.mi-perfil__subtitulo {
+  margin: 0;
+  font-size: 24px;
+  /* Que al saltar con el menú el título no quede pegado arriba */
+  scroll-margin-top: 24px;
+}
+
+.mi-perfil__nota {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--pizarra);
+}
+
+.mi-perfil__separador {
+  width: 100%;
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid var(--borde);
+}
+
 /* En pantallas angostas, los dos paneles van uno arriba del otro */
 @media (max-width: 900px) {
   .hero__contenido,
@@ -1185,5 +1675,71 @@ p {
   /* El header pasa a dos renglones si no entra */
   .header__contenido {
     flex-wrap: wrap;
+  }
+
+  /* Sprint 5: Mis changas, Calificar y perfiles */
+  .mis-changas__titulo,
+  .perfil__nombre,
+  .mi-perfil__titulo {
+    font-size: 40px;
+  }
+
+  .pestanias--bosque {
+    width: 100%;
+  }
+
+  .calificar__tarjeta {
+    padding: 28px 20px;
+  }
+
+  .calificar__titulo {
+    font-size: 26px;
+  }
+
+  .estrellas {
+    gap: 8px;
+  }
+
+  .perfil__banda {
+    padding: 40px 0 96px;
+  }
+
+  .perfil__banda-contenido,
+  .perfil__quien,
+  .perfil__columnas,
+  .mi-perfil__columnas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .perfil__quien {
+    gap: 16px;
+  }
+
+  .perfil__reputacion {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .estrellas-chicas--banda {
+    justify-content: flex-start;
+  }
+
+  .perfil__numero {
+    font-size: 72px;
+  }
+
+  .metricas {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .perfil__abiertas,
+  .menu-perfil {
+    width: 100%;
+  }
+
+  .mi-perfil__formulario {
+    padding: 24px 20px;
   }
 }

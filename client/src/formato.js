@@ -56,6 +56,26 @@ export function formatearHace(minutos) {
   return dias === 1 ? 'hace 1 día' : `hace ${dias} días`;
 }
 
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+// "2026-03" → "marzo 2026"
+export function formatearMesAnio(texto) {
+  const [anio, mes] = texto.split('-').map(Number);
+  return `${MESES[mes - 1]} ${anio}`;
+}
+
+// "2026-11" → "nov 2026" (versión corta, para los comentarios)
+export function formatearMesCorto(texto) {
+  const [anio, mes] = texto.split('-').map(Number);
+  return `${MESES[mes - 1].slice(0, 3)} ${anio}`;
+}
+
+// 4.8 → "4,8" (el número solo, sin estrella)
+export function formatearPuntaje(numero) {
+  return numero.toFixed(1).replace('.', ',');
+}
+
 // 4.8 → "★ 4,8"   ·   null → "Sin calificaciones"
 export function formatearReputacion(reputacion) {
   if (reputacion === null) {
