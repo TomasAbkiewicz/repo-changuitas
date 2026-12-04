@@ -9,6 +9,7 @@ import {
 import Avatar from '../components/Avatar';
 import Boton from '../components/Boton';
 import Campo from '../components/Campo';
+import Cargando from '../components/Cargando';
 import Estado from '../components/Estado';
 
 // Trae la changa y, si soy el dueño y hay postulantes, también los postulantes
@@ -104,9 +105,8 @@ function Detalle() {
     );
   }
 
-  // Todavía cargando
   if (!changuita) {
-    return null;
+    return <Cargando />;
   }
 
   const esDuenio = changuita.esDuenio;

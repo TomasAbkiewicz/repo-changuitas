@@ -162,6 +162,8 @@ function Home() {
               <p>Paga</p>
             </div>
 
+            {cargando && <p className="tabla-changas__vacia">Cargando changas…</p>}
+
             {ordenadas.map((changuita) => (
               <FilaChanga key={changuita.id} changuita={changuita} />
             ))}

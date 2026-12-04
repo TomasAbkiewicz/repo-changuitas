@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useSesion } from '../sesion';
 import Header from './Header';
+import Cargando from './Cargando';
 
 // Envuelve las pantallas que necesitan sesión.
 // Si no hay usuario logueado, manda a /ingresar.
@@ -8,9 +9,9 @@ import Header from './Header';
 function RutaProtegida() {
   const { usuario, cargando } = useSesion();
 
-  // Todavía no sabemos si el token guardado sirve: no mostramos nada
+  // Todavía no sabemos si el token guardado sirve
   if (cargando) {
-    return null;
+    return <Cargando />;
   }
 
   if (!usuario) {

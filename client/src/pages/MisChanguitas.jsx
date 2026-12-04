@@ -4,6 +4,7 @@ import { obtenerMisChanguitas, cambiarEstado } from '../api';
 import { useSesion } from '../sesion';
 import { formatearPrecio, formatearFecha, nombreCorto } from '../formato';
 import Boton from '../components/Boton';
+import Cargando from '../components/Cargando';
 import Estado from '../components/Estado';
 
 // Trae las dos listas juntas (así las pestañas ya muestran cuántas hay en cada una)
@@ -60,7 +61,7 @@ function MisChanguitas() {
     return (
       <main className="contenedor mis-changas">
         <h1 className="mis-changas__titulo">Mis changas</h1>
-        {error && <p className="mensaje-error">{error}</p>}
+        {error ? <p className="mensaje-error">{error}</p> : <Cargando />}
       </main>
     );
   }
@@ -115,9 +116,7 @@ function MisChanguitas() {
             <span></span>
           </div>
 
-          {filas.length === 0 && (
-            <p className="tabla-changas__vacia">No hay changas para mostrar.</p>
-          )}
+          {filas.length === 0 && <ListaVacia pestania={pestania} filtro={filtro} />}
 
           {filas.map((changa) => {
             const estado = estadoParaMostrar(changa, pestania);
@@ -140,6 +139,30 @@ function MisChanguitas() {
         </div>
       </div>
     </main>
+  );
+}
+
+// Mensaje cuando la tabla no tiene filas (con un botón para empezar, si no hay ninguna)
+function ListaVacia({ pestania, filtro }) {
+  if (filtro === 'activas') {
+    return <p className="tabla-changas__vacia">No tenés changas activas.</p>;
+  }
+  if (filtro === 'terminadas') {
+    return <p className="tabla-changas__vacia">Todavía no tenés changas terminadas.</p>;
+  }
+  if (pestania === 'publicadas') {
+    return (
+      <div className="tabla-changas__vacia">
+        <p>Todavía no publicaste ninguna changa.</p>
+        <Link to="/publicar" className="boton boton--rosa">Publicar changa</Link>
+      </div>
+    );
+  }
+  return (
+    <div className="tabla-changas__vacia">
+      <p>Todavía no te postulaste a ninguna changa.</p>
+      <Link to="/" className="boton boton--bosque">Ver changas disponibles</Link>
+    </div>
   );
 }
 

@@ -1,7 +1,7 @@
 const pool = require('../db/pool');
 const enTransaccion = require('../db/transaccion');
 const ErrorHttp = require('../utils/ErrorHttp');
-const { validarId, validarTextoOpcional } = require('../utils/validar');
+const { validarId, validarPuntaje, validarTextoOpcional } = require('../utils/validar');
 
 // POST /changuitas/:id/calificaciones
 // Body: { puntaje, comentario? }. Reglas 10 y 11.
@@ -11,10 +11,7 @@ async function calificar(req, res) {
   const yo = req.usuario.id;
 
   // Regla 11: puntaje entero de 1 a 5
-  const puntaje = Number(datos.puntaje);
-  if (!Number.isInteger(puntaje) || puntaje < 1 || puntaje > 5) {
-    throw new ErrorHttp(400, 'El puntaje tiene que ser un número entero del 1 al 5');
-  }
+  const puntaje = validarPuntaje(datos.puntaje);
   const comentario = validarTextoOpcional(datos.comentario, 'comentario', 300);
 
   const resultado = await pool.query(

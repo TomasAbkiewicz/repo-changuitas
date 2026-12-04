@@ -128,6 +128,15 @@ p {
   font-weight: 600;
 }
 
+/* "Cargando…" mientras llegan los datos (componente Cargando) */
+.cargando {
+  padding: 64px 24px;
+  color: var(--pizarra);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
 /* Mensaje de que algo salió bien (ej: "Guardamos tus cambios") */
 .mensaje-exito {
   background: var(--lima);
@@ -705,6 +714,10 @@ p {
 }
 
 .tabla-changas__vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   padding: 32px 24px;
   border-top: 1px solid var(--borde);
   color: var(--pizarra);
@@ -862,7 +875,7 @@ p {
 /* Link "Cancelar changa" (vista dueño) */
 .tarjeta-precio__cancelar {
   align-self: center;
-  margin: 12px 0 8px;
+  margin: 16px 0 20px;
   color: var(--pizarra);
   font-size: 14px;
   text-decoration: underline;

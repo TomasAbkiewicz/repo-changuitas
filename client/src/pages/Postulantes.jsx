@@ -4,6 +4,7 @@ import { obtenerChanguita, obtenerPostulantes, elegirAyudante } from '../api';
 import { formatearPrecio, formatearFecha, nombreCorto, formatearReputacion, colorDeAvatar } from '../formato';
 import Avatar from '../components/Avatar';
 import Boton from '../components/Boton';
+import Cargando from '../components/Cargando';
 
 // Trae la changa y sus postulantes al mismo tiempo (Promise.all espera a los dos).
 // Si no soy el dueño, la API de postulantes responde 403 y se muestra el error.
@@ -66,9 +67,8 @@ function Postulantes() {
     );
   }
 
-  // Todavía cargando
   if (!changuita) {
-    return null;
+    return <Cargando />;
   }
 
   // Solo se puede elegir mientras la changa está "con postulantes"
@@ -79,6 +79,8 @@ function Postulantes() {
     aviso = 'Elegí a uno solo. Cuando lo elegís, los demás quedan como no seleccionados.';
   } else if (changuita.ayudanteId) {
     aviso = `Ya elegiste a ${changuita.ayudanteNombre} ${changuita.ayudanteApellido} para esta changa.`;
+  } else if (changuita.estado === 'cancelada') {
+    aviso = 'Cancelaste esta changa: ya no se puede elegir ayudante.';
   }
 
   return (

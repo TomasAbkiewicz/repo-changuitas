@@ -5,6 +5,7 @@ import { formatearFecha, colorDeAvatar } from '../formato';
 import Avatar from '../components/Avatar';
 import Boton from '../components/Boton';
 import Campo from '../components/Campo';
+import Cargando from '../components/Cargando';
 import Estado from '../components/Estado';
 import estrellaLlena from '../assets/iconos/estrella-llena.svg';
 import estrellaVacia from '../assets/iconos/estrella-vacia.svg';
@@ -44,7 +45,7 @@ function Calificar() {
   if (!changuita) {
     return (
       <main className="calificar">
-        {error && <p className="contenedor mensaje-error">{error}</p>}
+        {error ? <p className="contenedor mensaje-error">{error}</p> : <Cargando />}
       </main>
     );
   }

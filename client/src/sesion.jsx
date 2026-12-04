@@ -12,14 +12,15 @@ export function SesionProvider({ children }) {
   const [cargando, setCargando] = useState(obtenerToken() !== null);
 
   // Al abrir la app: si hay un token guardado, pedimos los datos del usuario.
-  // Si el token venció o no sirve, lo borramos.
+  // Si el token venció o no sirve (401), api.js ya lo borra.
+  // Si el servidor no responde, no lo borramos: así la sesión sigue cuando vuelva.
   useEffect(() => {
     if (!obtenerToken()) {
       return;
     }
     obtenerMisDatos()
       .then((datos) => setUsuario(datos))
-      .catch(() => borrarToken())
+      .catch(() => setUsuario(null))
       .finally(() => setCargando(false));
   }, []);
 

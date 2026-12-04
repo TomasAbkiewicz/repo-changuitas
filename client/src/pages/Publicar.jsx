@@ -93,7 +93,7 @@ function Publicar() {
               <Campo etiqueta="Cuánto pagás" id="precio">
                 <div className="campo__con-prefijo">
                   <span>$</span>
-                  <input id="precio" type="number" min="1" step="1" value={precio}
+                  <input id="precio" type="number" min="1" max="10000000" step="1" value={precio}
                     onChange={(e) => setPrecio(e.target.value)} placeholder="15000" required />
                 </div>
               </Campo>

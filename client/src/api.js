@@ -26,12 +26,32 @@ async function pedir(ruta, opciones = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const respuesta = await fetch(URL_API + ruta, { ...opciones, headers });
-  const datos = await respuesta.json();
+  let respuesta;
+  try {
+    respuesta = await fetch(URL_API + ruta, { ...opciones, headers });
+  } catch {
+    // fetch solo falla así cuando no hay conexión o el servidor está apagado
+    throw new Error('No se pudo conectar con el servidor. Revisá tu conexión e intentá de nuevo.');
+  }
+
+  // Si teníamos sesión y el servidor dice 401, el token venció o ya no sirve:
+  // lo borramos y volvemos a la pantalla de ingreso.
+  if (respuesta.status === 401 && token) {
+    borrarToken();
+    window.location.href = '/ingresar';
+  }
+
+  let datos;
+  try {
+    datos = await respuesta.json();
+  } catch {
+    // La respuesta no era JSON (por ejemplo, una página de error del hosting)
+    datos = {};
+  }
 
   if (!respuesta.ok) {
     // El servidor siempre manda los errores como { error: "mensaje" }
-    throw new Error(datos.error || 'Ocurrió un error');
+    throw new Error(datos.error || 'Ocurrió un error. Intentá de nuevo.');
   }
 
   return datos;

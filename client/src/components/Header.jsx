@@ -1,12 +1,17 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSesion } from '../sesion';
 
 // Barra superior para el usuario logueado (componente "Header" del Figma).
 function Header() {
   const { usuario } = useSesion();
+  const { pathname } = useLocation();
 
   // NavLink le pone la clase "activo" al link de la pantalla actual (se ve en lima)
   const claseLink = ({ isActive }) => (isActive ? 'header__link header__link--activo' : 'header__link');
+
+  // Como en el Figma: "Postulantes" y "Calificar" son parte de Mis changas
+  const enMisChangas = pathname.endsWith('/postulantes') || pathname.endsWith('/calificar');
+  const claseMisChangas = ({ isActive }) => claseLink({ isActive: isActive || enMisChangas });
 
   return (
     <header className="header">
@@ -15,7 +20,7 @@ function Header() {
 
         <nav className="header__navegacion">
           <NavLink to="/" end className={claseLink}>Changas disponibles</NavLink>
-          <NavLink to="/mis-changuitas" className={claseLink}>Mis changas</NavLink>
+          <NavLink to="/mis-changuitas" className={claseMisChangas}>Mis changas</NavLink>
         </nav>
 
         <div className="header__acciones">

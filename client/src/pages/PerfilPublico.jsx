@@ -5,6 +5,7 @@ import {
   formatearPrecio, formatearFecha, formatearMesAnio, formatearMesCorto, formatearPuntaje, nombreCorto, colorDeAvatar,
 } from '../formato';
 import Avatar from '../components/Avatar';
+import Cargando from '../components/Cargando';
 import estrellaLlena from '../assets/iconos/estrella-llena.svg';
 import estrellaVacia from '../assets/iconos/estrella-vacia.svg';
 
@@ -29,9 +30,8 @@ function PerfilPublico() {
     );
   }
 
-  // Todavía cargando
   if (!perfil) {
-    return null;
+    return <Cargando />;
   }
 
   const tieneCalificaciones = perfil.reputacion !== null;
