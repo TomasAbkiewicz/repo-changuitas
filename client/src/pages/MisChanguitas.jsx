@@ -4,6 +4,7 @@ import { obtenerMisChanguitas, cambiarEstado } from '../api';
 import { useSesion } from '../sesion';
 import { formatearPrecio, formatearFecha, nombreCorto } from '../formato';
 import Boton from '../components/Boton';
+import BotonWhatsApp from '../components/BotonWhatsApp';
 import Cargando from '../components/Cargando';
 import Estado from '../components/Estado';
 
@@ -24,6 +25,14 @@ function estadoParaMostrar(changa, pestania) {
     return changa.estado;
   }
   return changa.estadoPostulacion;
+}
+
+// WhatsApp: solo con la changa asignada o realizada, y solo si la publiqué yo
+// o si me eligieron a mí como ayudante
+function puedoContactar(changa, pestania) {
+  const estadoOk = changa.estado === 'asignada' || changa.estado === 'realizada';
+  const participo = pestania === 'publicadas' || changa.estadoPostulacion === 'seleccionada';
+  return estadoOk && participo;
 }
 
 // Terminadas: las que ya no tienen nada pendiente
@@ -132,6 +141,9 @@ function MisChanguitas() {
                 </p>
                 <div className="fila-mi-changa__accion">
                   <Accion changa={changa} pestania={pestania} miId={usuario.id} onMarcarRealizada={marcarRealizada} />
+                  {puedoContactar(changa, pestania) && (
+                    <BotonWhatsApp changuitaId={changa.id} titulo={changa.titulo} soyDuenio={pestania === 'publicadas'} />
+                  )}
                 </div>
               </div>
             );

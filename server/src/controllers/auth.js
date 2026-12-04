@@ -2,7 +2,9 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const pool = require('../db/pool');
 const ErrorHttp = require('../utils/ErrorHttp');
-const { validarTexto, validarEmail, validarPassword, validarId } = require('../utils/validar');
+const {
+  validarTexto, validarEmail, normalizarTelefono, validarPassword, validarId,
+} = require('../utils/validar');
 
 // Crea el token de sesión. Adentro solo guardamos el id del usuario.
 // Vence en 7 días.
@@ -12,6 +14,8 @@ function crearToken(usuarioId) {
 
 // Busca un usuario por id con el nombre de su barrio.
 // Nunca devolvemos password_hash.
+// Trae el teléfono porque solo se usa para los datos de UNO MISMO
+// (registro, login, GET /me y PUT /me). Nunca para mostrar a otro usuario.
 async function buscarUsuario(id) {
   const resultado = await pool.query(
     `SELECT u.id, u.nombre, u.apellido, u.email, u.telefono,
@@ -25,13 +29,14 @@ async function buscarUsuario(id) {
 }
 
 // POST /auth/registro
-// Body: { nombre, apellido, email, password, barrioId }
+// Body: { nombre, apellido, email, telefono, password, barrioId }
 async function registrar(req, res) {
   // Si el pedido vino sin cuerpo, req.body es undefined: usamos un objeto vacío
   const datos = req.body || {};
   const nombre = validarTexto(datos.nombre, 'nombre', 1, 60);
   const apellido = validarTexto(datos.apellido, 'apellido', 1, 60);
   const email = validarEmail(datos.email);
+  const telefono = normalizarTelefono(datos.telefono);
   const password = validarPassword(datos.password);
   const barrioId = validarId(datos.barrioId, 'barrio');
 
@@ -51,10 +56,10 @@ async function registrar(req, res) {
   const passwordHash = await bcrypt.hash(password, 10);
 
   const resultado = await pool.query(
-    `INSERT INTO usuario (nombre, apellido, email, password_hash, barrio_id)
-     VALUES ($1, $2, $3, $4, $5)
+    `INSERT INTO usuario (nombre, apellido, email, telefono, password_hash, barrio_id)
+     VALUES ($1, $2, $3, $4, $5, $6)
      RETURNING id`,
-    [nombre, apellido, email, passwordHash, barrioId]
+    [nombre, apellido, email, telefono, passwordHash, barrioId]
   );
 
   const id = resultado.rows[0].id;

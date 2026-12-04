@@ -215,12 +215,13 @@ SELECT setval('categoria_id_seq', (SELECT MAX(id) FROM categoria));
 -- Usuarios de ejemplo (en barrios distintos de la misma zona)
 -- Contraseña de todos: changuitas123
 -- (password_hash es el hash bcrypt de esa contraseña)
+-- Teléfonos de ejemplo, ya en formato WhatsApp (549 + 11 + número)
 -- =========================================================
 INSERT INTO usuario (id, nombre, apellido, email, telefono, password_hash, barrio_id) VALUES
-  (1, 'Lucía',  'Fernández', 'lucia@ejemplo.com',  '1155550001', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 2),   -- Almagro
-  (2, 'Martín', 'Gómez',     'martin@ejemplo.com', '1155550002', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 7),   -- Caballito
-  (3, 'Sofía',  'Ramírez',   'sofia@ejemplo.com',  '1155550003', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 6),   -- Boedo
-  (4, 'Diego',  'Torres',    'diego@ejemplo.com',  '1155550004', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 36);  -- Villa Crespo
+  (1, 'Lucía',  'Fernández', 'lucia@ejemplo.com',  '5491155550001', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 2),   -- Almagro
+  (2, 'Martín', 'Gómez',     'martin@ejemplo.com', '5491155550002', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 7),   -- Caballito
+  (3, 'Sofía',  'Ramírez',   'sofia@ejemplo.com',  '5491155550003', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 6),   -- Boedo
+  (4, 'Diego',  'Torres',    'diego@ejemplo.com',  '5491155550004', '$2b$10$nm2srks9yh2z1ipmt9JoBuh1iafYloCOhnZGCRYfWqFpd4Q/HE1A2', 36);  -- Villa Crespo
 
 SELECT setval('usuario_id_seq', (SELECT MAX(id) FROM usuario));
 

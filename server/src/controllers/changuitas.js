@@ -199,6 +199,44 @@ async function cambiarEstado(req, res) {
   res.json({ id, estado: nuevoEstado });
 }
 
+// GET /changuitas/:id/contacto
+// Devuelve { nombre, telefono } de la OTRA parte de la changa, para hablar por WhatsApp:
+//   - si lo pide el dueño    → los datos del ayudante
+//   - si lo pide el ayudante → los datos del dueño
+// Privacidad: el teléfono SOLO sale por acá, y solo entre dueño y ayudante elegido,
+// cuando la changa está asignada o realizada.
+async function obtenerContacto(req, res) {
+  const id = validarId(req.params.id, 'id');
+  const yo = req.usuario.id;
+
+  const resultado = await pool.query(
+    `SELECT solicitante_id AS "solicitanteId", ayudante_id AS "ayudanteId", estado
+     FROM changuita WHERE id = $1`,
+    [id]
+  );
+  const changuita = resultado.rows[0];
+  if (!changuita) {
+    throw new ErrorHttp(404, 'La changa no existe');
+  }
+
+  // ¿De quién son los datos que hay que devolver?
+  let otroId;
+  if (yo === changuita.solicitanteId) {
+    otroId = changuita.ayudanteId;
+  } else if (yo === changuita.ayudanteId) {
+    otroId = changuita.solicitanteId;
+  } else {
+    throw new ErrorHttp(403, 'Solo el dueño y el ayudante elegido pueden ver el contacto');
+  }
+
+  if (changuita.estado !== 'asignada' && changuita.estado !== 'realizada') {
+    throw new ErrorHttp(422, 'El contacto se comparte solo cuando la changa está asignada o realizada');
+  }
+
+  const otro = await pool.query('SELECT nombre, telefono FROM usuario WHERE id = $1', [otroId]);
+  res.json(otro.rows[0]);
+}
+
 module.exports = {
-  listarChanguitas, publicarChanguita, obtenerChanguita, cambiarEstado, esBarrioVisible,
+  listarChanguitas, publicarChanguita, obtenerChanguita, cambiarEstado, obtenerContacto, esBarrioVisible,
 };

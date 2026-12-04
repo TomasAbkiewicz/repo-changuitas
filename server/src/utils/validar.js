@@ -56,6 +56,35 @@ function validarEmail(valor) {
   return email;
 }
 
+// Teléfono (obligatorio). Deja solo los dígitos y lo devuelve listo para WhatsApp,
+// con el código de país adelante (54 = Argentina, 9 = celular):
+//   "11 5555-5555"        → 10 dígitos           → se agrega 549 → "5491155555555"
+//   "+54 9 11 5555-5555"  → ya tiene 549 y 13    → queda igual   → "5491155555555"
+//   "54 11 5555-5555"     → 54 sin el 9, 12      → se agrega el 9 → "5491155555555"
+// Cualquier otro caso → 400.
+function normalizarTelefono(texto) {
+  if (estaVacio(texto)) {
+    throw new ErrorHttp(400, 'Falta el campo teléfono');
+  }
+  if (typeof texto !== 'string') {
+    throw new ErrorHttp(400, 'El campo teléfono tiene que ser un texto');
+  }
+
+  // \D significa "todo lo que NO es un dígito": lo reemplazamos por nada
+  const digitos = texto.replace(/\D/g, '');
+
+  if (digitos.length === 10) {
+    return '549' + digitos;
+  }
+  if (digitos.length === 13 && digitos.startsWith('549')) {
+    return digitos;
+  }
+  if (digitos.length === 12 && digitos.startsWith('54') && !digitos.startsWith('549')) {
+    return '549' + digitos.slice(2); // slice(2) = todo menos el "54" del principio
+  }
+  throw new ErrorHttp(400, 'El teléfono no es válido. Ejemplo: 11 5555-5555');
+}
+
 // Contraseña de al menos 8 caracteres (regla 14). No se limpia: se guarda hasheada.
 // Máximo 72 porque bcrypt ignora lo que viene después del caracter 72.
 function validarPassword(valor) {
@@ -148,6 +177,7 @@ module.exports = {
   validarTexto,
   validarTextoOpcional,
   validarEmail,
+  normalizarTelefono,
   validarPassword,
   validarId,
   validarPuntaje,

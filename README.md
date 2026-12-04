@@ -43,6 +43,8 @@ npm run db:crear
 ```
 > ⚠️ `db:crear` **borra todas las tablas y las vuelve a crear**. Usalo solo la primera vez, o cuando quieras dejar la base como recién instalada. Se pierde todo lo que se haya cargado desde la app.
 
+> **¿Ya tenías la base creada de antes?** El teléfono pasó a ser obligatorio. En vez de `db:crear`, corré `npm run db:migrar-telefono`: completa los teléfonos vacíos con uno de ejemplo, pasa los existentes al formato de WhatsApp y recién después hace la columna `NOT NULL`. **No borra nada** y se puede correr más de una vez.
+
 Levantá el servidor:
 ```bash
 npm run dev
@@ -67,6 +69,7 @@ Abrí http://localhost:5173 y entrá con un usuario de prueba (ver más abajo), 
 | `server` | `npm run dev` | Levanta la API y la reinicia sola cuando cambiás un archivo (nodemon) |
 | `server` | `npm start` | Levanta la API sin reinicio automático |
 | `server` | `npm run db:crear` | ⚠️ Borra y vuelve a crear las tablas con los datos de ejemplo |
+| `server` | `npm run db:migrar-telefono` | Hace obligatorio el teléfono en una base que ya existía, sin borrar datos |
 | `client` | `npm run dev` | Levanta la web con recarga automática |
 | `client` | `npm run build` | Arma la versión final de la web en `client/dist` |
 | `client` | `npm run lint` | Revisa el código del front buscando errores |
@@ -95,7 +98,7 @@ Dirección base: `http://localhost:3001`
 | 201 | Se creó algo (usuario, changa, postulación, calificación) |
 | 400 | Faltan datos o están mal formados |
 | 401 | Sin token, token inválido o vencido, login incorrecto |
-| 403 | No sos el dueño, o la changa es de un barrio que no es el tuyo ni limítrofe |
+| 403 | No sos el dueño, la changa es de un barrio que no es el tuyo ni limítrofe, o pedís un contacto sin ser el dueño ni el ayudante |
 | 404 | No existe (o la ruta no existe) |
 | 409 | Ya existe: email repetido, postularse o calificar dos veces |
 | 413 | El pedido pesa más de 100 KB |
@@ -106,12 +109,12 @@ Dirección base: `http://localhost:3001`
 
 Contraseña de todos: `changuitas123`
 
-| Email | Barrio |
-|---|---|
-| lucia@ejemplo.com | Almagro |
-| martin@ejemplo.com | Caballito |
-| sofia@ejemplo.com | Boedo |
-| diego@ejemplo.com | Villa Crespo |
+| Email | Barrio | Teléfono (de ejemplo) |
+|---|---|---|
+| lucia@ejemplo.com | Almagro | 5491155550001 |
+| martin@ejemplo.com | Caballito | 5491155550002 |
+| sofia@ejemplo.com | Boedo | 5491155550003 |
+| diego@ejemplo.com | Villa Crespo | 5491155550004 |
 
 ---
 
@@ -119,14 +122,23 @@ Contraseña de todos: `changuitas123`
 
 #### `POST /auth/registro`
 ```json
-{ "nombre": "Ana", "apellido": "Pérez", "email": "ana@mail.com", "password": "clave-segura", "barrioId": 2 }
+{ "nombre": "Ana", "apellido": "Pérez", "email": "ana@mail.com", "telefono": "11 5555-5555", "password": "clave-segura", "barrioId": 2 }
 ```
-**201**
+**201** (el teléfono vuelve ya normalizado para WhatsApp)
 ```json
-{ "token": "eyJhbGciOi...", "usuario": { "id": 8, "nombre": "Ana", "apellido": "Pérez", "email": "ana@mail.com", "telefono": null, "barrioId": 2, "barrio": "Almagro" } }
+{ "token": "eyJhbGciOi...", "usuario": { "id": 8, "nombre": "Ana", "apellido": "Pérez", "email": "ana@mail.com", "telefono": "5491155555555", "barrioId": 2, "barrio": "Almagro" } }
 ```
+El teléfono es obligatorio. Se aceptan estas formas (espacios, guiones y `+` no importan):
+
+| Se escribe | Dígitos | Se guarda |
+|---|---|---|
+| `11 5555-5555` | 10 | `5491155555555` (se agrega 549) |
+| `+54 9 11 5555-5555` | 13, empieza con 549 | `5491155555555` (igual) |
+| `54 11 5555-5555` | 12, empieza con 54 sin el 9 | `5491155555555` (se agrega el 9) |
+
 Errores:
 - **400** "Falta el campo nombre", "El email no tiene un formato válido", "La contraseña tiene que tener al menos 8 caracteres", "El barrio elegido no existe".
+- **400** "Falta el campo teléfono", "El teléfono no es válido. Ejemplo: 11 5555-5555" (ej. `1234` u `011 5555-5555`).
 - **409** "Ya existe una cuenta con ese email".
 
 #### `POST /auth/login`
@@ -140,7 +152,9 @@ Errores:
 - **401** "Email o contraseña incorrectos" (el mismo mensaje si el email no existe).
 
 #### `GET /me`
-**200** `{ "id": 1, "nombre": "Lucía", "apellido": "Fernández", "email": "lucia@ejemplo.com", "telefono": null, "barrioId": 2, "barrio": "Almagro" }`
+**200** `{ "id": 1, "nombre": "Lucía", "apellido": "Fernández", "email": "lucia@ejemplo.com", "telefono": "5491155550001", "barrioId": 2, "barrio": "Almagro" }`
+
+Es el único lugar (junto con `/contacto`) donde aparece un teléfono: acá es el tuyo.
 
 Error: **401** "Tenés que iniciar sesión".
 
@@ -150,9 +164,10 @@ Para cambiar la contraseña hay que mandar la actual. Si no se manda `passwordNu
 { "nombre": "Lucía", "apellido": "Fernández", "email": "lucia@ejemplo.com", "telefono": "11 5555-5555", "barrioId": 2,
   "passwordActual": "changuitas123", "passwordNueva": "otra-clave-1" }
 ```
-**200** devuelve los datos actualizados (igual que `GET /me`).
+**200** devuelve los datos actualizados (igual que `GET /me`), con el teléfono ya normalizado (`5491155555555`).
 
 Errores:
+- **400** "Falta el campo teléfono", "El teléfono no es válido. Ejemplo: 11 5555-5555".
 - **400** "Para cambiar la contraseña tenés que escribir la actual", "La contraseña actual no es correcta".
 - **409** "Ya existe una cuenta con ese email".
 
@@ -220,6 +235,29 @@ Errores:
 - **403** si no sos el dueño.
 - **404** si la changa no existe.
 - **422** "Una changa \"realizada\" no puede pasar a \"cancelada\"".
+
+#### `GET /changuitas/:id/contacto`
+Nombre y teléfono de **la otra parte**, para hablar por WhatsApp. Si lo pide el dueño, vienen los del ayudante; si lo pide el ayudante, los del dueño. Solo con la changa `asignada` o `realizada`.
+
+**200** (lo pide Lucía, dueña de una changa que hace Martín)
+```json
+{ "nombre": "Martín", "telefono": "5491155550002" }
+```
+**200** (lo pide Martín, el ayudante elegido, sobre la misma changa)
+```json
+{ "nombre": "Lucía", "telefono": "5491155550001" }
+```
+Con eso el front arma el link `https://wa.me/5491155550002?text=Hola%20Mart%C3%ADn%2C%20te%20eleg%C3%AD...`
+
+Errores (probados):
+
+| Caso | Respuesta |
+|---|---|
+| Sin token | **401** `{ "error": "Tenés que iniciar sesión" }` |
+| `/changuitas/999999/contacto` | **404** `{ "error": "La changa no existe" }` |
+| Lo pide alguien que no es el dueño ni el ayudante elegido (por ejemplo, un postulante no elegido) | **403** `{ "error": "Solo el dueño y el ayudante elegido pueden ver el contacto" }` |
+| La changa está `publicada`, `con_postulantes`, `calificada` o `cancelada` | **422** `{ "error": "El contacto se comparte solo cuando la changa está asignada o realizada" }` |
+| `/changuitas/abc/contacto` | **400** `{ "error": "El campo id no es válido" }` |
 
 ---
 
@@ -335,5 +373,7 @@ Todas se validan en el servidor; el front solo muestra los mensajes.
 | 12 | La fecha no puede ser anterior a hoy | 400 |
 | 13 | Precio entero mayor a 0; título de 5 a 80; descripción de 10 a 1000 | 400 |
 | 14 | Email válido y único; contraseña de al menos 8 caracteres | 400 / 409 |
+| 15 | Teléfono obligatorio, se guarda en formato WhatsApp (549 + 10 dígitos) | 400 |
+| 16 | El teléfono solo se comparte entre dueño y ayudante asignado (`/contacto`), con la changa `asignada` o `realizada`. No aparece en ningún otro endpoint | 403 / 422 |
 
 Además, los textos se guardan sin espacios a los costados y con `<` y `>` escapados.

@@ -67,7 +67,7 @@ export function obtenerCategorias() {
 }
 
 // ---------- Cuentas ----------
-// datos = { nombre, apellido, email, password, barrioId }
+// datos = { nombre, apellido, email, telefono, password, barrioId }
 // Devuelve { token, usuario }
 export function registrarse(datos) {
   return pedir('/auth/registro', { method: 'POST', body: JSON.stringify(datos) });
@@ -135,6 +135,12 @@ export function cambiarEstado(changuitaId, estado) {
     method: 'PATCH',
     body: JSON.stringify({ estado }),
   });
+}
+
+// Nombre y teléfono de la otra parte (solo dueño y ayudante elegido,
+// con la changa asignada o realizada). Devuelve { nombre, telefono }
+export function obtenerContacto(changuitaId) {
+  return pedir(`/changuitas/${changuitaId}/contacto`);
 }
 
 // puntaje: 1 a 5. comentario es opcional

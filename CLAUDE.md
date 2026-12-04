@@ -26,7 +26,7 @@ Este archivo es el handoff del proyecto. Leelo completo antes de tocar código y
 **Hiperlocal (CABA):** cada usuario se registra en un barrio de la Ciudad de Buenos Aires y ve y se postula a changas de **su barrio y de los barrios limítrofes**. Cada changa muestra de qué barrio es.
 
 ### Qué SÍ hace
-1. Registro (nombre, email, contraseña, barrio de una lista) e inicio/cierre de sesión.
+1. Registro (nombre, email, teléfono, contraseña, barrio de una lista) e inicio/cierre de sesión.
 2. Publicar changa: título, descripción, categoría, fecha y precio.
 3. Listar changas abiertas del propio barrio y de los limítrofes, con filtro por categoría.
 4. Ver el detalle de una changa (vista postulante y vista dueño).
@@ -37,6 +37,7 @@ Este archivo es el handoff del proyecto. Leelo completo antes de tocar código y
 9. Perfil público: reputación, changas publicadas, changas hechas, comentarios.
 10. Mi perfil: editar datos, barrio y contraseña.
 11. "Mis changas": las que publiqué y a las que me postulé, con su estado.
+12. Contacto por WhatsApp entre el dueño y el ayudante elegido (botón "Hablar por WhatsApp" que abre `wa.me` con un mensaje armado). El chat es el de WhatsApp: la app no tiene chat propio.
 
 ### Qué NO hace (no implementar)
 Pagos dentro de la app, chat, mapas o geolocalización (no se calculan distancias ni cuadras), ver changas de barrios que no sean el propio o limítrofes, verificación de identidad, notificaciones (mail, SMS, push), app móvil nativa, trabajos que requieren matrícula, más de un ayudante por changa, panel de administración.
@@ -106,7 +107,7 @@ CREATE TABLE usuario (
   nombre VARCHAR(60) NOT NULL,
   apellido VARCHAR(60) NOT NULL,
   email VARCHAR(120) NOT NULL UNIQUE,
-  telefono VARCHAR(30),
+  telefono VARCHAR(30) NOT NULL,  -- formato WhatsApp: 549 + 10 dígitos
   password_hash TEXT NOT NULL,
   barrio_id INT NOT NULL REFERENCES barrio(id),
   creado_en TIMESTAMP NOT NULL DEFAULT NOW()
@@ -196,6 +197,8 @@ Si se retiran todas las postulaciones de una changa `con_postulantes`, vuelve a 
 12. Fecha de la changa: no puede ser anterior a hoy.
 13. Precio entero mayor a 0. Título entre 5 y 80 caracteres. Descripción entre 10 y 1000.
 14. Email con formato válido y único. Contraseña de al menos 8 caracteres.
+15. Teléfono obligatorio (registro y `PUT /me`). Se guarda normalizado para WhatsApp con `normalizarTelefono`: 10 dígitos → se agrega `549`; `549` + 10 dígitos → queda igual; `54` sin el 9 (12 dígitos) → se agrega el 9. Cualquier otro caso → 400 "El teléfono no es válido. Ejemplo: 11 5555-5555".
+16. **Privacidad del teléfono:** solo se comparte entre el dueño y el ayudante asignado, por `GET /changuitas/:id/contacto`, y solo con la changa `asignada` o `realizada`. No aparece en ningún otro endpoint (listado, detalle, postulantes, perfil público, mis changas). Cada uno ve el suyo en `GET /me`.
 
 ## 5. API REST
 
@@ -211,6 +214,7 @@ Todas las rutas salvo `/auth/*`, `/barrios` y `/categorias` requieren `Authoriza
 | POST | /changuitas | Publicar |
 | GET | /changuitas/:id | Detalle (+ `esDuenio`, cantidad de postulantes, mi postulación si existe) |
 | PATCH | /changuitas/:id/estado | Body `{ "estado": "realizada" \| "cancelada" }` |
+| GET | /changuitas/:id/contacto | `{ nombre, telefono }` de la otra parte (dueño ↔ ayudante asignado), solo si está `asignada` o `realizada`. 403 si no sos ninguno de los dos, 422 si no está asignada ni realizada |
 | POST | /changuitas/:id/postulaciones | Postularse `{ mensaje? }` |
 | GET | /changuitas/:id/postulaciones | Ver postulantes con reputación (solo dueño) |
 | DELETE | /postulaciones/:id | Retirar mi postulación |
@@ -218,7 +222,7 @@ Todas las rutas salvo `/auth/*`, `/barrios` y `/categorias` requieren `Authoriza
 | POST | /changuitas/:id/calificaciones | Calificar `{ puntaje, comentario? }` |
 | GET | /usuarios/:id | Perfil público con reputación y comentarios |
 | GET | /me | Mis datos |
-| PUT | /me | Editar datos, barrio y contraseña (pide la actual para cambiarla) |
+| PUT | /me | Editar datos, teléfono (obligatorio), barrio y contraseña (pide la actual para cambiarla) |
 | GET | /me/changuitas?tipo=publicadas\|postulaciones | Mis changas con su estado |
 
 ### Códigos HTTP
@@ -237,6 +241,7 @@ Formato de error siempre igual: `{ "error": "mensaje en español" }`.
 
 ### Seguridad
 - Contraseñas con `bcrypt`. Nunca devolver `password_hash`.
+- El teléfono es un dato privado: solo sale en `GET /me` (el propio) y en `GET /changuitas/:id/contacto` (regla 16).
 - JWT con `id` del usuario, vence en 7 días.
 - Consultas siempre parametrizadas (nada de concatenar SQL).
 - Textos del usuario: `trim()` y escapar `<` y `>` antes de guardar.

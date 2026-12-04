@@ -31,7 +31,7 @@ CREATE TABLE usuario (
   nombre VARCHAR(60) NOT NULL,
   apellido VARCHAR(60) NOT NULL,
   email VARCHAR(120) NOT NULL UNIQUE,
-  telefono VARCHAR(30),
+  telefono VARCHAR(30) NOT NULL,   -- formato WhatsApp: 549 + 10 dígitos (ej. 5491155555555)
   password_hash TEXT NOT NULL,
   barrio_id INT NOT NULL REFERENCES barrio(id),
   creado_en TIMESTAMP NOT NULL DEFAULT NOW()

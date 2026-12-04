@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
-    "db:crear": "node src/db/ejecutarSql.js schema.sql seed.sql"
+    "db:crear": "node src/db/ejecutarSql.js schema.sql seed.sql",
+    "db:migrar-telefono": "node src/db/ejecutarSql.js migracion-telefono.sql"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

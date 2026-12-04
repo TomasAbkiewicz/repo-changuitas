@@ -59,6 +59,7 @@ function MiPerfil() {
       }
       const usuarioNuevo = await actualizarMisDatos(datos);
       actualizarUsuario(usuarioNuevo);
+      setTelefono(usuarioNuevo.telefono); // el servidor lo devuelve ya normalizado (549...)
       setPasswordActual('');
       setPasswordNueva('');
       setExito('Guardamos tus cambios.');
@@ -99,7 +100,8 @@ function MiPerfil() {
             </div>
             <div className="fila-campos">
               <Campo etiqueta="Email" id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-              <Campo etiqueta="Teléfono (opcional)" id="telefono" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
+              <Campo etiqueta="Teléfono (WhatsApp)" id="telefono" type="tel" value={telefono}
+                onChange={(e) => setTelefono(e.target.value)} placeholder="11 5555-5555" required />
             </div>
 
             <div id="barrio">

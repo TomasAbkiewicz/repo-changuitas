@@ -1,7 +1,7 @@
 const express = require('express');
 const verificarToken = require('../middlewares/auth');
 const {
-  listarChanguitas, publicarChanguita, obtenerChanguita, cambiarEstado,
+  listarChanguitas, publicarChanguita, obtenerChanguita, cambiarEstado, obtenerContacto,
 } = require('../controllers/changuitas');
 const { postularme, listarPostulantes, elegirAyudante } = require('../controllers/postulaciones');
 const { calificar } = require('../controllers/calificaciones');
@@ -15,6 +15,9 @@ router.get('/', listarChanguitas);
 router.post('/', publicarChanguita);
 router.get('/:id', obtenerChanguita);
 router.patch('/:id/estado', cambiarEstado);
+
+// Teléfono de la otra parte (solo dueño y ayudante elegido)
+router.get('/:id/contacto', obtenerContacto);
 
 // Postulaciones de una changa
 router.post('/:id/postulaciones', postularme);

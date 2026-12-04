@@ -8,6 +8,7 @@ import {
 } from '../formato';
 import Avatar from '../components/Avatar';
 import Boton from '../components/Boton';
+import BotonWhatsApp from '../components/BotonWhatsApp';
 import Campo from '../components/Campo';
 import Cargando from '../components/Cargando';
 import Estado from '../components/Estado';
@@ -118,6 +119,8 @@ function Detalle() {
   // Califican el dueño y el ayudante elegido, una vez, cuando la changa está realizada
   const participo = esDuenio || (miPostulacion && miPostulacion.estado === 'seleccionada');
   const puedoCalificar = participo && estado === 'realizada' && !changuita.yaCalifique;
+  // WhatsApp: solo entre el dueño y el ayudante elegido, con la changa asignada o realizada
+  const puedoContactar = participo && (estado === 'asignada' || estado === 'realizada');
 
   // Texto de "Dónde": el barrio de quien publica (no calculamos cuadras)
   let donde = changuita.barrio;
@@ -193,6 +196,10 @@ function Detalle() {
               </Link>
             )}
 
+            {puedoContactar && (
+              <BotonWhatsApp changuitaId={id} titulo={changuita.titulo} soyDuenio ancho />
+            )}
+
             {sePuedeCancelar && (
               <button
                 type="button"
@@ -259,6 +266,10 @@ function Detalle() {
               <Link to={`/changuitas/${id}/calificar`} className="boton boton--bosque boton--ancho">
                 Calificar a {changuita.solicitanteNombre}
               </Link>
+            )}
+
+            {puedoContactar && (
+              <BotonWhatsApp changuitaId={id} titulo={changuita.titulo} soyDuenio={false} ancho />
             )}
             {participo && changuita.yaCalifique && (
               <p className="tarjeta-precio__nota">Ya calificaste a {changuita.solicitanteNombre}.</p>

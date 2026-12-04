@@ -2,7 +2,7 @@ const bcrypt = require('bcrypt');
 const pool = require('../db/pool');
 const ErrorHttp = require('../utils/ErrorHttp');
 const {
-  validarTexto, validarTextoOpcional, validarEmail, validarPassword, validarId,
+  validarTexto, validarEmail, normalizarTelefono, validarPassword, validarId,
 } = require('../utils/validar');
 const { buscarUsuario } = require('./auth');
 
@@ -13,7 +13,7 @@ async function obtenerMisDatos(req, res) {
 }
 
 // PUT /me
-// Body: { nombre, apellido, email, telefono?, barrioId, passwordActual?, passwordNueva? }
+// Body: { nombre, apellido, email, telefono, barrioId, passwordActual?, passwordNueva? }
 // Para cambiar la contraseña hay que mandar la actual.
 async function actualizarMisDatos(req, res) {
   const datos = req.body || {};
@@ -22,7 +22,7 @@ async function actualizarMisDatos(req, res) {
   const nombre = validarTexto(datos.nombre, 'nombre', 1, 60);
   const apellido = validarTexto(datos.apellido, 'apellido', 1, 60);
   const email = validarEmail(datos.email);
-  const telefono = validarTextoOpcional(datos.telefono, 'teléfono', 30);
+  const telefono = normalizarTelefono(datos.telefono);
   const barrioId = validarId(datos.barrioId, 'barrio');
 
   const barrio = await pool.query('SELECT id FROM barrio WHERE id = $1', [barrioId]);

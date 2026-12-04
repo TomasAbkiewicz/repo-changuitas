@@ -22,6 +22,7 @@ function Ingresar() {
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');
   const [email, setEmail] = useState('');
+  const [telefono, setTelefono] = useState('');
   const [password, setPassword] = useState('');
   const [barrioId, setBarrioId] = useState('');
 
@@ -53,7 +54,7 @@ function Ingresar() {
     try {
       let respuesta;
       if (pestania === 'crear') {
-        respuesta = await registrarse({ nombre, apellido, email, password, barrioId: Number(barrioId) });
+        respuesta = await registrarse({ nombre, apellido, email, telefono, password, barrioId: Number(barrioId) });
       } else {
         respuesta = await ingresar(email, password);
       }
@@ -141,6 +142,11 @@ function Ingresar() {
 
           <Campo etiqueta="Email" id="email" type="email" value={email}
             onChange={(e) => setEmail(e.target.value)} placeholder="lucas@mail.com" required />
+
+          {esCrear && (
+            <Campo etiqueta="Teléfono (WhatsApp)" id="telefono" type="tel" value={telefono}
+              onChange={(e) => setTelefono(e.target.value)} placeholder="11 5555-5555" required />
+          )}
 
           <Campo etiqueta="Contraseña" id="password" type="password" value={password}
             onChange={(e) => setPassword(e.target.value)}

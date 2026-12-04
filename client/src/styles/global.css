@@ -1256,7 +1256,9 @@ p {
 
 .fila-mi-changa__accion {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;  /* si hay dos botones (ej. Calificar + WhatsApp), uno abajo del otro */
+  align-items: flex-end;
+  gap: 8px;
 }
 
 .fila-mi-changa__accion .boton {
