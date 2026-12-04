@@ -163,11 +163,14 @@ p {
 }
 
 .header__logo {
-  color: var(--lima);
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: 0.02em;
-  text-decoration: none;
+  display: flex;      /* sin espacio extra abajo del SVG */
+  flex-shrink: 0;
+}
+
+/* El SVG mide 420 x 96: con 44px de alto queda de unos 192px de ancho */
+.header__logo svg {
+  height: 44px;
+  width: auto;
 }
 
 .header__navegacion {

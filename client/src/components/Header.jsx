@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSesion } from '../sesion';
+import LogoHeader from './LogoHeader';
 
 // Barra superior para el usuario logueado (componente "Header" del Figma).
 function Header() {
@@ -16,7 +17,9 @@ function Header() {
   return (
     <header className="header">
       <div className="contenedor header__contenido">
-        <Link to="/" className="header__logo">CHANGUITAS</Link>
+        <Link to="/" className="header__logo">
+          <LogoHeader />
+        </Link>
 
         <nav className="header__navegacion">
           <NavLink to="/" end className={claseLink}>Changas disponibles</NavLink>
