@@ -1,175 +1,243 @@
-# Cómo levantar Changuitas para mostrarlo
+# Cómo mostrar Changuitas en otra computadora
 
-Guía paso a paso para dos casos:
+Esta guía es para seguirla **sin saber nada de programación**. Andá paso por paso, en orden, sin saltearte ninguno.
 
-- **Caso A:** levantar el proyecto en **otra computadora** (por ejemplo, la del colegio).
-- **Caso B:** abrir la página desde un **celular o tablet**, con el proyecto corriendo en la compu.
+En cada paso vas a ver:
+- 👉 **Hacé esto:** lo que tenés que hacer.
+- 📋 **Copiá esto:** un texto para copiar y pegar tal cual.
+- ✅ **Tenés que ver:** cómo te das cuenta de que salió bien.
 
-Changuitas son dos programas que tienen que estar prendidos a la vez, cada uno en su terminal:
-
-| Programa | Carpeta | Puerto | Qué hace |
-|---|---|---|---|
-| Servidor (API) | `server` | 3001 | Recibe los pedidos y habla con la base de datos (Neon, en internet) |
-| Web | `client` | 5173 | La página que se ve en el navegador |
-
-> La base de datos está en Neon, en internet. Por eso, cualquier compu que levante el servidor con el mismo `.env` ve **los mismos datos** (usuarios, changas, calificaciones).
+Vas a necesitar:
+- Un **pendrive**.
+- **Internet** en la otra computadora.
+- Unos **20 minutos** la primera vez.
 
 ---
 
-## Caso A · En otra computadora
+## PARTE 1 · En TU computadora (antes de salir de casa)
 
-### Qué llevar
-- El archivo **`server/.env`** de tu compu, en un pendrive o mandado a vos mismo. Tiene la conexión a la base y **no está en GitHub a propósito** (tiene la contraseña de la base).
-  - No lo subas a GitHub ni se lo pases a nadie.
-  - Si lo perdés: entrá a [neon.tech](https://neon.tech) con tu cuenta → tu proyecto → **Connect** → copiá la *connection string* y armá el `.env` de nuevo (ver el paso 3).
+### Paso 1 · Copiar el proyecto al pendrive
 
-### 1. Instalar lo necesario (una sola vez)
-1. **Node.js 22 o más nuevo:** bajalo de [nodejs.org](https://nodejs.org) (la versión que dice **LTS**) e instalalo con todo lo que viene marcado.
-2. **Git** (opcional): de [git-scm.com](https://git-scm.com). Si no podés instalarlo, en el paso 2 está la opción sin Git.
-3. Cerrá y volvé a abrir la terminal (PowerShell) y fijate que esté todo:
-   ```powershell
-   node --version
-   ```
-   Tiene que decir `v22` o un número más alto.
+👉 **Hacé esto:**
+1. Enchufá el pendrive.
+2. Abrí el **Explorador de archivos** (el ícono de la carpeta amarilla en la barra de abajo).
+3. Andá a **Documentos** → **Changuitas**.
+4. Vas a ver una carpeta que se llama **`repo changuitas`**. Hacé clic derecho sobre ella → **Copiar**.
+5. Abrí el pendrive (aparece a la izquierda, por ejemplo "USB" o "D:"), hacé clic derecho en un lugar vacío → **Pegar**.
+6. Esperá a que termine (son unos 80 MB, tarda uno o dos minutos).
 
-### 2. Bajar el proyecto
-**Con Git:**
-```powershell
-git clone https://github.com/TomasAbkiewicz/repo-changuitas.git
-cd repo-changuitas
+✅ **Tenés que ver:** en el pendrive, la carpeta `repo changuitas`.
+
+> 🔒 Esa carpeta tiene adentro un archivo secreto (`server\.env`) con la contraseña de tu base de datos. **No le pases el pendrive a nadie** ni subas ese archivo a internet.
+
+---
+
+## PARTE 2 · En la OTRA computadora
+
+### Paso 2 · Instalar Node.js (solo la primera vez en esa compu)
+
+Node.js es el programa que hace funcionar el proyecto.
+
+👉 **Hacé esto:**
+1. Abrí el navegador y entrá a: **https://nodejs.org**
+2. Tocá el botón verde grande que dice **LTS**.
+3. Abrí el archivo que se descargó.
+4. Tocá **Next** (Siguiente) en todas las pantallas, aceptá los términos, y al final **Install** (Instalar).
+   - ⚠️ Si aparece una casilla que dice *"Automatically install the necessary tools"*, **dejala SIN marcar**.
+5. Cuando termine, tocá **Finish**.
+
+> 💡 Si la compu ya tiene Node.js instalado, igual podés hacer este paso: no rompe nada.
+
+### Paso 3 · Pasar el proyecto a la compu
+
+👉 **Hacé esto:**
+1. Enchufá el pendrive.
+2. Copiá la carpeta **`repo changuitas`** del pendrive al **Escritorio** de esa compu (clic derecho → Copiar, y en el Escritorio clic derecho → Pegar).
+
+✅ **Tenés que ver:** la carpeta `repo changuitas` en el Escritorio.
+
+> ¿Por qué no lo abro directo desde el pendrive? Porque desde el pendrive anda mucho más lento.
+
+### Paso 4 · Prender el SERVIDOR (ventana negra 1)
+
+👉 **Hacé esto:**
+1. Abrí la carpeta `repo changuitas` del Escritorio.
+2. Entrá a la carpeta **`server`**.
+3. Hacé **un clic en la barra de arriba**, donde dice el nombre de la carpeta (la "dirección"). Se pone azul.
+4. Borrá lo que dice, escribí **`cmd`** y apretá **Enter**.
+
+✅ **Tenés que ver:** se abre una **ventana negra**. Esa es la "terminal".
+
+👉 **Hacé esto:** hacé clic adentro de la ventana negra, pegá esto (clic derecho pega) y apretá **Enter**:
+
+📋 **Copiá esto:**
 ```
-**Sin Git:** en la página del repositorio en GitHub, botón verde **Code** → **Download ZIP**. Descomprimilo y abrí una terminal adentro de la carpeta (en el Explorador de archivos: clic derecho en la carpeta → **Abrir en Terminal**).
-
-### 3. Poner el archivo `.env` del servidor
-Copiá tu `.env` adentro de la carpeta **`server`**. Tiene que quedar así: `repo-changuitas\server\.env`.
-
-Si lo tenés que armar de nuevo, se crea con el Bloc de notas con estas tres líneas:
-```
-DATABASE_URL=la connection string de Neon
-JWT_SECRET=la misma frase que tenías antes
-PORT=3001
-```
-> Si usás un `JWT_SECRET` distinto, no pasa nada grave: solo hay que volver a iniciar sesión.
-
-> ⚠️ **No corras `npm run db:crear`.** Ese comando **borra toda la base** y la deja con los datos de ejemplo. La base ya existe, no hace falta crearla.
-
-### 4. Levantar el servidor (terminal 1)
-```powershell
-cd server
 npm install
+```
+Esperá a que termine (puede tardar uno o dos minutos y muestra muchas letras). Cuando vuelve a aparecer el cursor titilando, pegá esto y apretá **Enter**:
+
+📋 **Copiá esto:**
+```
 npm run dev
 ```
-- `npm install` se hace solo la primera vez (baja las librerías, tarda un ratito).
-- Tiene que aparecer: **`Servidor escuchando en http://localhost:3001`**.
-- Para comprobarlo, abrí http://localhost:3001/barrios en el navegador: tienen que aparecer los 48 barrios.
-- **Dejá esta terminal abierta.** Si la cerrás, se apaga el servidor.
 
-### 5. Levantar la web (terminal 2)
-Abrí **otra** terminal en la carpeta del proyecto:
-```powershell
-cd client
+✅ **Tenés que ver** algo así:
+```
+Servidor escuchando en http://localhost:3001
+```
+
+> ⚠️ **NO cierres esta ventana negra.** Si la cerrás, se apaga el servidor y la página deja de andar. Minimizala si molesta.
+
+> ⚠️ **Nunca escribas `npm run db:crear`.** Ese comando **borra todos los datos** de la base.
+
+### Paso 5 · Prender la PÁGINA WEB (ventana negra 2)
+
+👉 **Hacé esto:**
+1. Volvé a la carpeta `repo changuitas` del Escritorio.
+2. Ahora entrá a la carpeta **`client`**.
+3. Igual que antes: clic en la barra de arriba, escribí **`cmd`** y **Enter**.
+
+✅ **Tenés que ver:** se abre **otra** ventana negra (ahora tenés dos).
+
+👉 **Hacé esto:** pegá esto y apretá **Enter**:
+
+📋 **Copiá esto:**
+```
 npm install
-copy .env.example .env
-npm run dev
 ```
-- `npm install` y `copy .env.example .env` se hacen solo la primera vez.
-- Tiene que aparecer: `Local: http://localhost:5173/`.
-- **Dejá esta terminal abierta también.**
+Cuando termine, pegá esto y **Enter**:
 
-### 6. Abrir la página
-Entrá a **http://localhost:5173** en el navegador. Podés usar tu cuenta o un usuario de prueba:
-
-| Email | Contraseña | Barrio |
-|---|---|---|
-| lucia@ejemplo.com | changuitas123 | Almagro |
-| martin@ejemplo.com | changuitas123 | Caballito |
-| sofia@ejemplo.com | changuitas123 | Boedo |
-| diego@ejemplo.com | changuitas123 | Villa Crespo |
-
-> La primera vez puede tardar unos segundos en cargar: Neon "despierta" la base. Es normal.
-
-### Para apagar todo
-En cada terminal, apretá **Ctrl + C** (si pregunta, contestá `S` y Enter).
-
----
-
-## Caso B · Desde un celular o tablet
-
-El proyecto corre en la compu y el celular lo abre por el Wi‑Fi.
-
-**Requisito:** la compu y el celular tienen que estar conectados **a la misma red** (el mismo router o el mismo Wi‑Fi).
-
-### 1. Averiguar la dirección de la compu en la red (su "IP")
-En una terminal de la compu:
-```powershell
-ipconfig
+📋 **Copiá esto:**
 ```
-Buscá la línea **"Dirección IPv4"** de la conexión Wi‑Fi (o de **Ethernet**, si la compu está conectada por cable al mismo router). Es algo como `192.168.1.24`. En los pasos de abajo, donde dice `TU-IP`, poné ese número.
-
-> La IP puede cambiar si te conectás a otra red. Si cambiás de Wi‑Fi, repetí este paso.
-
-### 2. Decirle a la web dónde está el servidor
-Abrí el archivo **`client/.env`** con el Bloc de notas y cambiá la línea por:
-```
-VITE_API_URL=http://TU-IP:3001
-```
-Por ejemplo: `VITE_API_URL=http://192.168.1.24:3001`.
-
-> **¿Por qué?** Si queda `localhost`, el celular buscaría el servidor **adentro del celular** y no lo encontraría. Con la IP, va a buscarlo a la compu.
-
-### 3. Levantar el servidor (terminal 1)
-Igual que siempre:
-```powershell
-cd server
 npm run dev
 ```
 
-### 4. Levantar la web "abierta a la red" (terminal 2)
-Igual que siempre, pero con `-- --host` al final:
-```powershell
-cd client
-npm run dev -- --host
+✅ **Tenés que ver** algo así:
 ```
-Ahora, además de `Local`, aparece una línea **`Network: http://TU-IP:5173/`**. Esa es la dirección para el celular.
-
-> Si la web ya estaba prendida, apagala con Ctrl + C y volvé a levantarla así. Si no, no toma el cambio del `.env`.
-
-### 5. Permitir el acceso en Windows
-La primera vez, Windows puede mostrar una ventana de **Firewall** preguntando si dejás que **Node.js** use la red. Marcá **las dos opciones (redes privadas y públicas)** y tocá **Permitir acceso**.
-
-> Si no apareció la ventana y el celular no carga la página: en Windows andá a **Configuración → Red e Internet → Wi‑Fi → (tu red)** y elegí **Red privada**. Después volvé a levantar las dos terminales.
-
-### 6. Abrirla en el celular
-En el navegador del celular escribí:
-```
-http://TU-IP:5173
-```
-Por ejemplo `http://192.168.1.24:5173`. Tiene que empezar con **http://** (sin la "s").
-
-### 7. Al terminar
-Volvé a dejar `client/.env` como estaba, así en la compu sigue andando normal:
-```
-VITE_API_URL=http://localhost:3001
+VITE  ready
+➜  Local:   http://localhost:5173/
 ```
 
----
+> ⚠️ **Esta ventana tampoco la cierres.** Las dos ventanas negras tienen que quedar abiertas mientras mostrás la página.
 
-## Si algo no anda
+### Paso 6 · Abrir la página
 
-| Qué pasa | Qué hacer |
+👉 **Hacé esto:** abrí el navegador (Chrome, Edge, el que sea) y escribí arriba:
+
+📋 **Copiá esto:**
+```
+http://localhost:5173
+```
+
+✅ **Tenés que ver:** la pantalla verde de Changuitas con "Una mano, a pocas cuadras."
+
+Entrá con tu cuenta, o con un usuario de prueba:
+
+| Email | Contraseña |
 |---|---|
-| `node` no se reconoce como comando | Node no está instalado, o falta cerrar y volver a abrir la terminal después de instalarlo. |
-| La página dice **"No se pudo conectar con el servidor"** | La terminal del servidor está cerrada o dio error. Mirá la terminal 1. En el celular, revisá que `client/.env` tenga la IP y que hayas reiniciado la web. |
-| El servidor no conecta con la base | Revisá que `server/.env` esté en la carpeta `server`, completo y sin espacios. Fijate que haya internet. |
-| El celular no abre la página | ¿Mismo Wi‑Fi? ¿Usaste `--host`? ¿Diste permiso en el Firewall (paso 5)? ¿Escribiste `http://` y el `:5173`? |
-| En el Wi‑Fi del colegio no anda nada | Algunas redes públicas bloquean que los dispositivos se vean entre sí, o bloquean la conexión a Neon. **Solución:** prendé la **zona Wi‑Fi del celular** (hotspot), conectá la compu ahí y abrí la página en ese mismo celular. |
-| `EADDRINUSE` (puerto ocupado) | Ya hay otro servidor prendido en ese puerto. Cerrá la otra terminal, o reiniciá la compu. |
+| lucia@ejemplo.com | changuitas123 |
+| martin@ejemplo.com | changuitas123 |
+| sofia@ejemplo.com | changuitas123 |
+| diego@ejemplo.com | changuitas123 |
+
+> 💡 La primera vez puede tardar unos segundos en cargar los datos. Es normal: esperá y recargá la página.
+
+🎉 **¡Listo! Ya está funcionando.**
+
+### Paso 7 · Apagar todo (cuando terminaste)
+
+👉 **Hacé esto:** cerrá las dos ventanas negras con la **X**. Listo.
 
 ---
 
-## Antes de la defensa (checklist)
-- [ ] Llevo `server/.env` en el pendrive (y sé sacarlo de Neon si lo pierdo).
-- [ ] Node 22+ instalado en la compu donde lo voy a mostrar.
-- [ ] Probé `npm install` y `npm run dev` en las dos carpetas **antes** del día (necesita internet).
-- [ ] Sé con qué usuario voy a entrar y tengo datos cargados para mostrar.
-- [ ] Si lo muestro en el celular: tengo a mano el hotspot por si el Wi‑Fi falla.
+## La próxima vez, en la misma compu
+
+Ya no hace falta instalar nada. Solo:
+1. **Paso 4**, pero escribiendo únicamente `npm run dev` (sin el `npm install`).
+2. **Paso 5**, igual: solo `npm run dev`.
+3. **Paso 6**: abrir `http://localhost:5173`.
+
+---
+
+## Si algo sale mal
+
+**"npm no se reconoce como un comando interno o externo"**
+→ Node.js no se instaló bien, o la ventana negra se abrió antes de instalarlo. Cerrá la ventana negra, hacé de nuevo el **Paso 2** y después abrí una ventana negra nueva.
+
+**En la página aparece "No se pudo conectar con el servidor"**
+→ La ventana negra 1 (la del `server`) está cerrada o tiene un error en rojo. Cerrala y hacé de nuevo el **Paso 4**.
+
+**La ventana negra 1 muestra un error que habla de la base de datos o de "DATABASE_URL"**
+→ Falta el archivo secreto. Fijate que dentro de `repo changuitas\server` haya un archivo llamado **`.env`**. Si no está, copialo de nuevo desde tu compu (está en la misma carpeta). Si no tenés acceso a tu compu, mirá el **Plan B** de abajo.
+
+**Dice "EADDRINUSE"**
+→ Ya está prendido de antes. Cerrá **todas** las ventanas negras y empezá de nuevo desde el **Paso 4**.
+
+**`npm install` tira error o se queda trabado**
+→ Fijate que haya internet. Algunas redes de colegio bloquean descargas: probá conectar la compu a la **zona Wi‑Fi de tu celular** (el "hotspot") y repetí el paso.
+
+**La página abre pero no carga datos (en la red del colegio)**
+→ Puede que la red bloquee la conexión con la base de datos. Conectá la compu a la **zona Wi‑Fi de tu celular** y cerrá y volvé a hacer los **Pasos 4 y 5**.
+
+---
+
+## Plan B · Me olvidé el pendrive
+
+El proyecto también está en internet, en GitHub. Lo único que **no** está ahí es el archivo secreto `.env`, porque tiene la contraseña.
+
+1. Hacé el **Paso 2** (instalar Node.js).
+2. Entrá a **https://github.com/TomasAbkiewicz/repo-changuitas**, tocá el botón verde **Code** → **Download ZIP**.
+3. Abrí el ZIP descargado → **Extraer todo** → elegí el Escritorio. Entrá en las carpetas hasta ver `client` y `server`.
+4. Armá el archivo secreto:
+   1. Entrá a **https://neon.tech** con tu cuenta → abrí tu proyecto → botón **Connect** → copiá el texto largo que empieza con `postgresql://`.
+   2. Entrá a la carpeta `server`, hacé clic derecho en un lugar vacío → **Nuevo** → **Documento de texto**.
+   3. Abrilo y pegá estas tres líneas, cambiando lo de la primera por el texto que copiaste de Neon:
+      ```
+      DATABASE_URL=pegá-acá-el-texto-de-neon
+      JWT_SECRET=changuitas-una-frase-larga-y-secreta
+      PORT=3001
+      ```
+   4. Menú **Archivo** → **Guardar como**. Abajo, en "Tipo", elegí **Todos los archivos (\*.\*)**. En "Nombre" escribí **`.env`** y tocá **Guardar**.
+5. Entrá a la carpeta `client`, buscá el archivo **`.env.example`**, copialo y pegalo en la misma carpeta. Renombrá la copia a **`.env`**. Si Windows pregunta si estás seguro, decí **Sí**.
+6. Seguí desde el **Paso 4**.
+
+---
+
+## Extra · Abrir la página desde un celular
+
+Solo si querés mostrarla en un celular. La compu tiene que estar con los **Pasos 4 y 5** funcionando, y el celular conectado **al mismo Wi‑Fi** que la compu.
+
+**1. Averiguar el "número" de la compu en la red**
+- Abrí una ventana negra nueva (en cualquier carpeta: clic en la barra de arriba, `cmd`, Enter).
+- 📋 Pegá esto y **Enter**:
+  ```
+  ipconfig
+  ```
+- Buscá la línea que dice **Dirección IPv4**. Al lado hay un número parecido a **`192.168.1.24`**. Anotalo: en los pasos de abajo, donde dice `TU-NÚMERO`, va ese número.
+
+**2. Avisarle a la página dónde está el servidor**
+- Entrá a la carpeta `client` y abrí el archivo **`.env`** con el **Bloc de notas** (clic derecho → Abrir con → Bloc de notas).
+- Vas a ver: `VITE_API_URL=http://localhost:3001`. Cambiá **`localhost`** por **`TU-NÚMERO`**. Ejemplo:
+  ```
+  VITE_API_URL=http://192.168.1.24:3001
+  ```
+- Guardá (Ctrl + G o Archivo → Guardar).
+
+**3. Prender la página "abierta al celular"**
+- Cerrá la ventana negra 2 (la del `client`) y volvé a hacer el **Paso 5**, pero en vez de `npm run dev` pegá esto:
+  ```
+  npm run dev -- --host
+  ```
+- ✅ Ahora tiene que aparecer también una línea **`Network: http://TU-NÚMERO:5173/`**.
+- Si Windows muestra un cartel del **Firewall** preguntando por "Node.js", **marcá todas las casillas** y tocá **Permitir acceso**.
+
+**4. Abrirla en el celular**
+- En el navegador del celular escribí: **`http://TU-NÚMERO:5173`** (ejemplo: `http://192.168.1.24:5173`).
+
+**5. Al terminar, dejalo como estaba**
+- Volvé a abrir `client\.env` y poné de nuevo `localhost`:
+  ```
+  VITE_API_URL=http://localhost:3001
+  ```
+
+> ¿El celular no abre la página? En la compu andá a **Configuración → Red e Internet → Wi‑Fi** → tu red → elegí **Red privada**, y repetí el punto 3. Si sigue sin andar, la red no deja que los dispositivos se vean: usá la **zona Wi‑Fi del celular** para conectar la compu, y abrí la página en ese mismo celular.
