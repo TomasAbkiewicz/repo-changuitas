@@ -10,6 +10,8 @@ Web donde los vecinos de un barrio de CABA publican tareas chicas de la casa (ch
 
 ## Cómo instalarlo y levantarlo
 
+> ¿Lo vas a mostrar en otra compu o desde el celular? Está explicado paso a paso en [COMO-MOSTRARLO.md](COMO-MOSTRARLO.md).
+
 ### Qué hace falta
 - **Node.js 22 o más nuevo** (trae `npm`). Para ver la versión: `node --version`.
 - **Git**, para clonar el repositorio.
