@@ -727,6 +727,156 @@ p {
   text-align: center;
 }
 
+/* ---------- Home: grilla de tarjetas ---------- */
+/* Entran tantas columnas de 300px como quepan (3 en escritorio, menos en pantallas chicas) */
+.grilla-changas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Cuando no hay tarjetas (cargando o vacía) */
+.grilla-changas__mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  color: var(--pizarra);
+  text-align: center;
+}
+
+.tarjeta-changa {
+  position: relative; /* para que el link "estirado" tape solo esta tarjeta */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  transition: border-color 0.15s;
+}
+
+/* Al pasar el mouse (o al llegar con el teclado) el borde se pone verde */
+.tarjeta-changa:hover,
+.tarjeta-changa:focus-within {
+  border-color: var(--bosque);
+}
+
+.tarjeta-changa__arriba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tarjeta-changa__fecha {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pizarra);
+}
+
+.tarjeta-changa__titulo {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  /* Hasta 2 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-changa__link {
+  color: var(--carbon);
+  text-decoration: none;
+}
+
+/* El truco de la tarjeta clickeable: un bloque invisible que ocupa toda la tarjeta */
+.tarjeta-changa__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+
+/* La descripción se corta en 2 líneas y termina en "…" (lo hace el navegador) */
+.tarjeta-changa__descripcion {
+  font-size: 15px;
+  color: var(--pizarra);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-changa__barrio {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bosque);
+}
+
+.tarjeta-changa__persona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarjeta-changa__nombre {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tarjeta-changa__reputacion {
+  font-size: 13px;
+  color: var(--pizarra);
+}
+
+/* El precio y el botón quedan siempre abajo de todo, aunque la tarjeta sea más alta */
+.tarjeta-changa__abajo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde);
+}
+
+.tarjeta-changa__paga {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
+.tarjeta-changa__precio {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--esmeralda);
+}
+
+/* El botón va por encima del link estirado, así se puede tocar */
+.tarjeta-changa .boton {
+  position: relative;
+  z-index: 1;
+}
+
+.tarjeta-changa__postulantes {
+  font-size: 13px;
+  color: var(--pizarra);
+}
+
 /* ---------- Pantallas 3 y 4: Detalle ---------- */
 .detalle {
   padding-bottom: 80px;

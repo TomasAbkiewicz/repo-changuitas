@@ -190,10 +190,12 @@ Changas abiertas (`publicada` o `con_postulantes`) de mi barrio y de los limítr
 
 **200**
 ```json
-[ { "id": 1, "titulo": "Cortar el pasto del fondo", "precio": 15000, "estado": "publicada", "fecha": "2026-12-06",
+[ { "id": 1, "titulo": "Cortar el pasto del fondo", "descripcion": "Patio de unos 30 m2. Tengo cortadora, solo falta quien la use.",
+    "precio": 15000, "estado": "publicada", "fecha": "2026-12-06",
     "creadaEl": "2026-12-03", "categoriaId": 1, "categoria": "Jardín", "solicitanteId": 1, "solicitanteNombre": "Lucía",
-    "solicitanteApellido": "Fernández", "barrio": "Almagro", "esLimitrofe": true, "reputacion": 4.5 } ]
+    "solicitanteApellido": "Fernández", "barrio": "Almagro", "esLimitrofe": true, "reputacion": 4.5, "cantidadPostulantes": 3 } ]
 ```
+`reputacion` es `null` si todavía nadie lo calificó. `cantidadPostulantes` no cuenta las postulaciones retiradas. No trae datos privados (ni teléfono ni email).
 Error: **400** "El campo categoria no es válido" (por ejemplo, `?categoria=abc`).
 
 #### `POST /changuitas`

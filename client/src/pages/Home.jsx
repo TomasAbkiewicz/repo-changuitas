@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { obtenerCategorias, obtenerChanguitas } from '../api';
 import { useSesion } from '../sesion';
 import { formatearPrecio, hoyComoTexto } from '../formato';
-import FilaChanga from '../components/FilaChanga';
+import TarjetaChanga from '../components/TarjetaChanga';
+import Boton from '../components/Boton';
 import iconoJardin from '../assets/iconos/jardin.svg';
 import iconoMascotas from '../assets/iconos/mascotas.svg';
 import iconoArreglos from '../assets/iconos/arreglos.svg';
@@ -29,7 +30,7 @@ function Home() {
 
   const [categorias, setCategorias] = useState([]);
   const [todas, setTodas] = useState([]);           // todas las changas abiertas (para los datos del barrio)
-  const [changuitas, setChanguitas] = useState([]); // las que se muestran en la tabla (con filtro)
+  const [changuitas, setChanguitas] = useState([]); // las que se muestran en las tarjetas (con filtro)
   const [categoriaId, setCategoriaId] = useState(null); // null = sin filtro
   const [orden, setOrden] = useState('recientes');
   const [cargando, setCargando] = useState(true);
@@ -71,7 +72,7 @@ function Home() {
     promedio = Math.round(suma / abiertas);
   }
 
-  // ---- Orden de la tabla (se hace acá, sobre una copia de la lista) ----
+  // ---- Orden de las tarjetas (se hace acá, sobre una copia de la lista) ----
   const ordenadas = [...changuitas];
   if (orden === 'precio') {
     ordenadas.sort((a, b) => b.precio - a.precio);
@@ -120,7 +121,7 @@ function Home() {
         </div>
       </section>
 
-      {/* ---------- Categorías y tabla ---------- */}
+      {/* ---------- Categorías y tarjetas ---------- */}
       <section className="contenedor home__contenido">
         <div className={categoriaId ? 'categorias categorias--filtrando' : 'categorias'}>
           {categorias.map((categoria) => {
@@ -152,31 +153,28 @@ function Home() {
 
         {error && <p className="mensaje-error">{error}</p>}
 
-        <div className="tabla-changas">
-          <div className="tabla-changas__contenido">
-            <div className="tabla-changas__encabezado">
-              <p>Changa</p>
-              <p>Categoría</p>
-              <p>Cuándo</p>
-              <p>Barrio</p>
-              <p>Paga</p>
-            </div>
+        {cargando && <p className="grilla-changas__mensaje">Cargando changas…</p>}
 
-            {cargando && <p className="tabla-changas__vacia">Cargando changas…</p>}
-
-            {ordenadas.map((changuita) => (
-              <FilaChanga key={changuita.id} changuita={changuita} />
-            ))}
-
-            {!cargando && ordenadas.length === 0 && (
-              <p className="tabla-changas__vacia">
-                {categoriaId
-                  ? 'No hay changas abiertas de esta categoría en tu zona.'
-                  : 'Todavía no hay changas abiertas en tu zona.'}
-              </p>
-            )}
+        {/* Lista vacía: invitamos a publicar */}
+        {!cargando && ordenadas.length === 0 && (
+          <div className="grilla-changas__mensaje">
+            <p>
+              {categoriaId
+                ? 'No hay changas de esta categoría en tu zona. ¡Publicá la primera!'
+                : 'Todavía no hay changas en tu zona. ¡Publicá la primera!'}
+            </p>
+            <Boton to="/publicar" variante="rosa">Publicar changa</Boton>
           </div>
-        </div>
+        )}
+
+        {/* Una tarjeta por changa. La grilla decide cuántas columnas entran (ver .grilla-changas) */}
+        {!cargando && ordenadas.length > 0 && (
+          <div className="grilla-changas">
+            {ordenadas.map((changuita) => (
+              <TarjetaChanga key={changuita.id} changuita={changuita} />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );

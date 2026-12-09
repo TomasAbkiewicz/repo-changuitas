@@ -19,7 +19,9 @@ async function esBarrioVisible(miBarrioId, otroBarrioId) {
 
 // GET /changuitas?categoria=ID
 // Changas abiertas (publicada o con_postulantes) de mi barrio y de los limítrofes,
-// sin las mías. Cada una trae su barrio y si es limítrofe.
+// sin las mías. Cada una trae su barrio, si es limítrofe, la reputación de quien
+// la publicó y cuántos se postularon (todo lo que muestra la tarjeta de la Home).
+// No trae datos privados: nada de teléfono ni email.
 async function listarChanguitas(req, res) {
   const usuario = req.usuario;
 
@@ -27,14 +29,16 @@ async function listarChanguitas(req, res) {
   const parametros = [usuario.id, usuario.barrioId];
 
   let sql = `
-    SELECT c.id, c.titulo, c.precio, c.estado,
+    SELECT c.id, c.titulo, c.descripcion, c.precio, c.estado,
            TO_CHAR(c.fecha, 'YYYY-MM-DD') AS fecha,
            TO_CHAR(c.creada_en, 'YYYY-MM-DD') AS "creadaEl",
            cat.id AS "categoriaId", cat.nombre AS categoria,
            u.id AS "solicitanteId", u.nombre AS "solicitanteNombre", u.apellido AS "solicitanteApellido",
            b.nombre AS barrio,
            (u.barrio_id <> $2) AS "esLimitrofe",
-           (SELECT ROUND(AVG(puntaje), 1)::float FROM calificacion WHERE destinatario_id = u.id) AS reputacion
+           (SELECT ROUND(AVG(puntaje), 1)::float FROM calificacion WHERE destinatario_id = u.id) AS reputacion,
+           (SELECT COUNT(*)::int FROM postulacion p
+             WHERE p.changuita_id = c.id AND p.estado <> 'retirada') AS "cantidadPostulantes"
     FROM changuita c
     JOIN usuario u ON u.id = c.solicitante_id
     JOIN barrio b ON b.id = u.barrio_id
