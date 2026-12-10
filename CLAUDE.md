@@ -78,8 +78,11 @@ README.md
 DATABASE_URL=postgres://...
 JWT_SECRET=algo-largo-y-secreto
 PORT=3001
+CORS_ORIGIN=http://localhost:5173   # orígenes permitidos, separados por comas
 ```
 El front usa `VITE_API_URL=http://localhost:3001`.
+
+**Deploy** (ver `DEPLOY.md`): front en Vercel (`client/`, con `vercel.json` que reescribe todas las rutas a `/index.html`), back en Render (`server/`, health check `GET /salud`), base en Neon. En Render, `CORS_ORIGIN` es la URL de Vercel; en Vercel, `VITE_API_URL` es la URL de Render. Cada `git push` a `main` redeploya los dos.
 
 ## 3. Base de datos
 
@@ -202,10 +205,11 @@ Si se retiran todas las postulaciones de una changa `con_postulantes`, vuelve a 
 
 ## 5. API REST
 
-Todas las rutas salvo `/auth/*`, `/barrios` y `/categorias` requieren `Authorization: Bearer <token>`.
+Todas las rutas salvo `/auth/*`, `/barrios`, `/categorias` y `/salud` requieren `Authorization: Bearer <token>`.
 
 | Método | Ruta | Qué hace |
 |---|---|---|
+| GET | /salud | `{ ok: true }` si el servidor y la base responden (`SELECT 1`). Health check de Render |
 | POST | /auth/registro | Crea usuario, devuelve token |
 | POST | /auth/login | Devuelve token |
 | GET | /barrios | Lista de barrios |

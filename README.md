@@ -10,7 +10,9 @@ Web donde los vecinos de un barrio de CABA publican tareas chicas de la casa (ch
 
 ## Cómo instalarlo y levantarlo
 
-> ¿Lo vas a mostrar en otra compu o desde el celular? Está explicado paso a paso en [COMO-MOSTRARLO.md](COMO-MOSTRARLO.md).
+> 🌐 **Publicado en internet** (Vercel + Render + Neon): cómo hacerlo paso a paso en [DEPLOY.md](DEPLOY.md).
+>
+> 💾 **Plan B, con pendrive** (otra compu o celular, sin internet): [COMO-MOSTRARLO.md](COMO-MOSTRARLO.md).
 
 ### Qué hace falta
 - **Node.js 22 o más nuevo** (trae `npm`). Para ver la versión: `node --version`.
@@ -38,7 +40,10 @@ Copiá `server/.env.example` como `server/.env` y completalo:
 DATABASE_URL=la connection string de Neon (paso 2)
 JWT_SECRET=una frase larga y secreta inventada por vos
 PORT=3001
+CORS_ORIGIN=http://localhost:5173
 ```
+`CORS_ORIGIN` es la lista (separada por comas) de páginas que pueden usar la API desde el navegador. Si no la ponés, se permite solo `http://localhost:5173`.
+
 Creá las tablas y cargá los datos de ejemplo (barrios, categorías, 4 usuarios y 5 changas):
 ```bash
 npm run db:crear
@@ -88,7 +93,7 @@ Abrí http://localhost:5173 y entrá con un usuario de prueba (ver más abajo), 
 
 Dirección base: `http://localhost:3001`
 
-- Todas las rutas, salvo `/auth/*`, `/barrios` y `/categorias`, piden el header `Authorization: Bearer <token>`. El token se obtiene al registrarse o al iniciar sesión y vence en 7 días.
+- Todas las rutas, salvo `/auth/*`, `/barrios`, `/categorias` y `/salud`, piden el header `Authorization: Bearer <token>`. El token se obtiene al registrarse o al iniciar sesión y vence en 7 días.
 - Los datos se mandan y se reciben en JSON (`Content-Type: application/json`).
 - Los errores siempre tienen la misma forma: `{ "error": "mensaje en español" }`.
 
@@ -172,6 +177,17 @@ Errores:
 - **400** "Falta el campo teléfono", "El teléfono no es válido. Ejemplo: 11 5555-5555".
 - **400** "Para cambiar la contraseña tenés que escribir la actual", "La contraseña actual no es correcta".
 - **409** "Ya existe una cuenta con ese email".
+
+---
+
+### Salud del servidor (pública)
+
+#### `GET /salud`
+**200** `{ "ok": true }` si el servidor anda y la base responde (hace un `SELECT 1`).
+
+Render la usa como *health check*, y abrirla en el navegador despierta el servidor del plan gratis (ver [DEPLOY.md](DEPLOY.md)).
+
+Error: **500** "Ocurrió un error inesperado en el servidor" si no llega a la base.
 
 ---
 

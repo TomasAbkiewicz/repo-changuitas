@@ -1,6 +1,9 @@
 // Todas las llamadas a la API están en este archivo.
-// La dirección del servidor sale de la variable VITE_API_URL (archivo .env del cliente).
-const URL_API = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+// La dirección del servidor sale de la variable VITE_API_URL:
+//  - en la compu, del archivo client/.env (http://localhost:3001);
+//  - en Vercel, de la variable cargada en el panel (la URL de Render).
+// Le sacamos la "/" del final por si quedó pegada, así no queda "//changuitas".
+const URL_API = (import.meta.env.VITE_API_URL || 'http://localhost:3001').replace(/\/$/, '');
 
 // ---------- Token de sesión ----------
 // Se guarda en localStorage para que la sesión siga abierta al recargar la página.
